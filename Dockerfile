@@ -13,7 +13,7 @@ COPY package*.json ./
 RUN npm install
 
 # Copy the application files
-COPY ./dist/* .
+COPY ./dist ./
 RUN cp .env-exemplo .env
 
 # Expose the port
