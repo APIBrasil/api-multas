@@ -17,7 +17,7 @@ COPY ./dist/* .
 RUN cp .env-exemplo .env
 
 # Expose the port
-EXPOSE 3000
+EXPOSE 2222
 
 # Start the application
 CMD [ "node", "index.js" ]
