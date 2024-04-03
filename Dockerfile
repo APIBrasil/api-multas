@@ -13,10 +13,11 @@ COPY package*.json ./
 RUN npm install
 
 # Copy the application files
-COPY . .
+COPY ./dist/* .
+RUN cp .env-exemplo .env
 
 # Expose the port
 EXPOSE 3000
 
 # Start the application
-CMD [ "node", "app.js" ]
+CMD [ "node", "index.js" ]
