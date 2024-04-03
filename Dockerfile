@@ -14,7 +14,7 @@ RUN npm install
 
 # Copy the application files
 COPY ./dist ./
-RUN cp .env-exemplo .env
+COPY .env-exemplo .env
 
 # Expose the port
 EXPOSE 2222
