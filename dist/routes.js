@@ -1,4 +1,27 @@
 "use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
@@ -21,8 +44,8 @@ const PAController_1 = require("./controllers/PAController");
 const PIController_1 = require("./controllers/PIController");
 const AMController_1 = require("./controllers/AMController");
 const SCController_1 = require("./controllers/SCController");
-const middleware_1 = __importDefault(require("./middleware/middleware"));
-routes.post('/multas/mg', middleware_1.default, MGController_1.mg.index);
+const middleware_1 = __importStar(require("./middleware/middleware"));
+routes.post('/multas/mg', middleware_1.validateMG, MGController_1.mg.index);
 routes.post('/multas/al', middleware_1.default, ALController_1.al.index);
 routes.post('/multas/br', middleware_1.default, BRController_1.br.index);
 routes.post('/multas/pb', middleware_1.default, PBController_1.pb.index);

@@ -7,7 +7,7 @@
 	"scripts": {
 		"dev": "tsc && link-module-alias && concurrently \"tsc --watch\" \"nodemon dist/index.js\"",
 		"start": "tsc && link-module-alias && node dist/index.js",
-		"test": "jest",
+		"test": "tsc && node --test test",
 		"docs": "typedoc ./src/index.ts"
 	},
 	"devDependencies": {

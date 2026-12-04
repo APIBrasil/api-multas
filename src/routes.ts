@@ -18,9 +18,9 @@ import { pi } from './controllers/PIController';
 import { am } from './controllers/AMController';
 import { sc } from './controllers/SCController';
 
-import middleware from './middleware/middleware';
+import middleware, { validateMG } from './middleware/middleware';
 
-routes.post('/multas/mg', middleware, mg.index);
+routes.post('/multas/mg', validateMG, mg.index);
 routes.post('/multas/al', middleware, al.index);
 routes.post('/multas/br', middleware, br.index);
 routes.post('/multas/pb', middleware, pb.index);
