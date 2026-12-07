@@ -62,7 +62,7 @@ const anoAtual = Number(hoje.slice(0, 4));
 const inicioDezAnos = (anoAtual - 10) + hoje.slice(4).replace('-02-29', '-02-28');
 const anoRecente = anoAtual - 3;
 
-test('consulta combinada só por placa pesquisa dez anos no Jornal e conserva a ausência de informação de débito', async t => {
+test('consulta combinada só por placa pesquisa dez anos no Jornal e sinaliza resultado inconclusivo sem dados', async t => {
     t.mock.method(require('../dist/utils/acervoUberlandia').acervoUberlandia, 'consultar', async () => []);
     t.mock.method(require('../dist/utils/diarioMunicipalAMM').diarioMunicipalAMM, 'consultar', async () => []);
     t.mock.method(require('../dist/utils/diarioUberlandia').diarioUberlandia, 'consultar', async () => []);
@@ -71,9 +71,9 @@ test('consulta combinada só por placa pesquisa dez anos no Jornal e conserva a 
     const jornal = jornalLocal(() => paginaPesquisa(), { pesquisas });
     const { status, dados } = await consultarDiario(t, jornal, { placa: pedido.placa });
 
-    assert.equal(status, 200);
+    assert.equal(status, 502);
     assert.equal(dados.homolog, false);
-    assert.deepEqual(dados.data.debitosMultas, { ocorrencia: null, quantidade: null, totalDebito: null });
+    assert.deepEqual(dados.data.debitosMultas, { ocorrencia: null, quantidade: null, totalDebito: null, totalDebitoConhecido: null });
     for (const filtros of pesquisas) {
         assert.equal(filtros.dataPublicacaoInicial, inicioDezAnos);
         assert.equal(filtros.dataPublicacaoFinal, hoje);

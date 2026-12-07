@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.situacaoMultaUberlandia = exports.descreverErroSituacaoMultaUberlandia = void 0;
+const limiteNavegadores_1 = require("./limiteNavegadores");
 const puppeteer_1 = __importDefault(require("puppeteer"));
 const respostaDebitosMG_1 = require("./respostaDebitosMG");
 const diarioUberlandia_1 = require("./diarioUberlandia");
@@ -163,78 +164,80 @@ class SituacaoMultaUberlandia {
         const placa = entradaPlaca.trim().toUpperCase().replace('-', '');
         const ait = entradaAit.trim().toUpperCase();
         const url = origemDaConsulta();
-        const browser = await puppeteer_1.default.launch({ headless: 'new', timeout });
-        try {
-            const page = await browser.newPage();
-            page.setDefaultTimeout(timeout);
-            await page.setCacheEnabled(false);
-            const session = await page.target().createCDPSession();
-            await session.send('Page.setDownloadBehavior', { behavior: 'deny' });
-            let falha;
-            await page.setRequestInterception(true);
-            page.on('request', request => {
-                if (new URL(request.url()).origin !== url.origin && !request.url().startsWith('data:')) {
-                    if (request.isNavigationRequest() && request.frame() === page.mainFrame())
-                        falha = mudou();
-                    void request.abort();
-                }
-                else
-                    void request.continue();
-            });
-            page.on('response', response => {
-                if (response.request().isNavigationRequest() && response.request().frame() === page.mainFrame() && response.status() >= 400)
-                    falha = indisponivel();
-            });
-            const resposta = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
-            if (!(resposta === null || resposta === void 0 ? void 0 : resposta.ok()))
-                throw indisponivel();
-            await verificarControles(page, url.origin, true);
-            const publico = await linkVisivel(page, 'clique aqui', 'para consulta sem login');
-            if (!publico)
-                throw mudou();
-            await clicarNavegando(page, publico, url.origin);
-            const campos = { txtLoginProtocoloOnlinePlaca: placa, txtLoginProtocoloOnlineRenavam: renavam, txtLoginProtocoloOnlineAutoInfracao: ait };
-            for (const [id, valor] of Object.entries(campos)) {
-                if (!await page.$(`#${id}`))
+        return limiteNavegadores_1.navegadoresPublicos.executar(async () => {
+            const browser = await puppeteer_1.default.launch({ headless: 'new', timeout });
+            try {
+                const page = await browser.newPage();
+                page.setDefaultTimeout(timeout);
+                await page.setCacheEnabled(false);
+                const session = await page.target().createCDPSession();
+                await session.send('Page.setDownloadBehavior', { behavior: 'deny' });
+                let falha;
+                await page.setRequestInterception(true);
+                page.on('request', request => {
+                    if (new URL(request.url()).origin !== url.origin && !request.url().startsWith('data:')) {
+                        if (request.isNavigationRequest() && request.frame() === page.mainFrame())
+                            falha = mudou();
+                        void request.abort();
+                    }
+                    else
+                        void request.continue();
+                });
+                page.on('response', response => {
+                    if (response.request().isNavigationRequest() && response.request().frame() === page.mainFrame() && response.status() >= 400)
+                        falha = indisponivel();
+                });
+                const resposta = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
+                if (!(resposta === null || resposta === void 0 ? void 0 : resposta.ok()))
+                    throw indisponivel();
+                await verificarControles(page, url.origin, true);
+                const publico = await linkVisivel(page, 'clique aqui', 'para consulta sem login');
+                if (!publico)
                     throw mudou();
-                await page.type(`#${id}`, valor);
+                await clicarNavegando(page, publico, url.origin);
+                const campos = { txtLoginProtocoloOnlinePlaca: placa, txtLoginProtocoloOnlineRenavam: renavam, txtLoginProtocoloOnlineAutoInfracao: ait };
+                for (const [id, valor] of Object.entries(campos)) {
+                    if (!await page.$(`#${id}`))
+                        throw mudou();
+                    await page.type(`#${id}`, valor);
+                }
+                await verificarControles(page, url.origin);
+                const acesso = await page.$('#btnAcessoProtocoloOnline');
+                if (!acesso)
+                    throw mudou();
+                await clicarNavegando(page, acesso, url.origin);
+                const home = page.url();
+                const multa = await linkVisivel(page, 'multa');
+                const multaNic = await linkVisivel(page, 'multa nic');
+                if (!multa && !multaNic)
+                    throw mudou();
+                await clicarNavegando(page, multa || multaNic, url.origin);
+                if (falha)
+                    throw falha;
+                const resultado = await lerResultado(page, placa, ait, !multa);
+                if (resultado)
+                    return resultado;
+                if (!multa || !multaNic)
+                    throw mudou();
+                const retorno = await page.goto(home, { waitUntil: 'domcontentloaded', timeout });
+                if (!(retorno === null || retorno === void 0 ? void 0 : retorno.ok()))
+                    throw indisponivel();
+                await verificarControles(page, url.origin);
+                const nic = await linkVisivel(page, 'multa nic');
+                if (!nic)
+                    throw mudou();
+                await clicarNavegando(page, nic, url.origin);
+                if (falha)
+                    throw falha;
+                const resultadoNic = await lerResultado(page, placa, ait, true);
+                if (!resultadoNic)
+                    throw mudou();
+                return resultadoNic;
             }
-            await verificarControles(page, url.origin);
-            const acesso = await page.$('#btnAcessoProtocoloOnline');
-            if (!acesso)
-                throw mudou();
-            await clicarNavegando(page, acesso, url.origin);
-            const home = page.url();
-            const multa = await linkVisivel(page, 'multa');
-            const multaNic = await linkVisivel(page, 'multa nic');
-            if (!multa && !multaNic)
-                throw mudou();
-            await clicarNavegando(page, multa || multaNic, url.origin);
-            if (falha)
-                throw falha;
-            const resultado = await lerResultado(page, placa, ait, !multa);
-            if (resultado)
-                return resultado;
-            if (!multa || !multaNic)
-                throw mudou();
-            const retorno = await page.goto(home, { waitUntil: 'domcontentloaded', timeout });
-            if (!(retorno === null || retorno === void 0 ? void 0 : retorno.ok()))
-                throw indisponivel();
-            await verificarControles(page, url.origin);
-            const nic = await linkVisivel(page, 'multa nic');
-            if (!nic)
-                throw mudou();
-            await clicarNavegando(page, nic, url.origin);
-            if (falha)
-                throw falha;
-            const resultadoNic = await lerResultado(page, placa, ait, true);
-            if (!resultadoNic)
-                throw mudou();
-            return resultadoNic;
-        }
-        finally {
-            await browser.close();
-        }
+            finally {
+                await browser.close();
+            }
+        });
     }
 }
 exports.situacaoMultaUberlandia = new SituacaoMultaUberlandia();

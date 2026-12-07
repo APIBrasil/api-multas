@@ -1,3 +1,6 @@
 node_modules/
 .env
 __pycache__/
+/resultados/
+/.cache/relatorios-pdf/
+/.cache/consultas/

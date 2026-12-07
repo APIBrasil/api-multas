@@ -17,9 +17,13 @@ import { pa } from './controllers/PAController';
 import { pi } from './controllers/PIController';
 import { am } from './controllers/AMController';
 import { sc } from './controllers/SCController';
+import { consulta } from './controllers/ConsultaController';
+import { relatorioPdf } from './controllers/RelatorioPdfController';
 
-import middleware, { validateMG } from './middleware/middleware';
+import middleware, { authenticate, validateMG } from './middleware/middleware';
 
+routes.post('/multas', authenticate, consulta.index);
+routes.get('/relatorios/:id.pdf', relatorioPdf.index);
 routes.post('/multas/mg', validateMG, mg.index);
 routes.post('/multas/al', middleware, al.index);
 routes.post('/multas/br', middleware, br.index);

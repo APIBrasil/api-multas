@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.derMg = exports.obterPlacaAnteriorConfirmada = exports.descreverErroDerMG = void 0;
+const limiteNavegadores_1 = require("../utils/limiteNavegadores");
 const puppeteer_1 = __importDefault(require("puppeteer"));
 const serviceUrl = 'https://portal.der.mg.gov.br/obras-multas-frontend/#/consulta-autos';
 const timeout = 12000;
@@ -151,100 +152,102 @@ class DerMg {
         const url = new URL(process.env.MG_DER_URL || serviceUrl);
         if (!['http:', 'https:'].includes(url.protocol))
             throw changed();
-        const browser = await puppeteer_1.default.launch({ headless: 'new', timeout });
-        try {
-            const page = await browser.newPage();
-            page.setDefaultTimeout(timeout);
-            let blocked = false;
-            let failed = false;
-            await page.setRequestInterception(true);
-            page.on('request', request => {
-                const sendsData = request.isNavigationRequest() || ['xhr', 'fetch'].includes(request.resourceType());
-                if (sendsData && new URL(request.url()).origin !== url.origin) {
-                    // O portal carrega Analytics; bloquear esse acessório não invalida o resultado oficial.
-                    blocked = blocked || request.isNavigationRequest();
-                    void request.abort();
-                }
-                else {
-                    void request.continue();
-                }
-            });
-            page.on('response', response => {
-                if (['document', 'xhr', 'fetch'].includes(response.request().resourceType()) && response.status() >= 400)
-                    failed = true;
-            });
-            const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
-            if (response && !response.ok())
-                throw unavailable();
-            await page.waitForSelector('body');
-            const initial = await inspectPage(page, url.origin);
-            if (initial.cards.length || initial.empty)
-                throw changed();
+        return limiteNavegadores_1.navegadoresPublicos.executar(async () => {
+            const browser = await puppeteer_1.default.launch({ headless: 'new', timeout });
             try {
-                await page.waitForSelector('input[name="placa"]', { visible: true, timeout });
-                await page.waitForSelector('input[name="renavam"]', { visible: true, timeout });
-            }
-            catch (_a) {
-                await inspectPage(page, url.origin);
-                throw changed();
-            }
-            const formAction = await page.$eval('input[name="placa"]', (element) => { var _a; return ((_a = element.closest('form')) === null || _a === void 0 ? void 0 : _a.getAttribute('action')) || ''; });
-            if (formAction && new URL(formAction, url.href).origin !== url.origin)
-                throw changed();
-            const ready = await inspectPage(page, url.origin);
-            if (ready.cards.length || ready.empty)
-                throw changed();
-            await page.type('input[name="placa"]', placa);
-            await inspectPage(page, url.origin);
-            await page.type('input[name="renavam"]', renavam);
-            await inspectPage(page, url.origin);
-            const buttons = await page.$$('button,input[type="submit"]');
-            let submitted = false;
-            for (const button of buttons) {
-                const state = await button.evaluate((element) => ({
-                    text: (element.innerText || element.value || '').trim(),
-                    disabled: element.disabled,
-                    action: element.getAttribute('formaction'),
-                }));
-                if (state.text !== 'Consultar' || state.disabled)
-                    continue;
-                if (state.action && new URL(state.action, url.href).origin !== url.origin)
-                    throw changed();
-                await button.click();
-                submitted = true;
-                break;
-            }
-            if (!submitted)
-                throw changed();
-            const deadline = Date.now() + timeout;
-            let busy = false;
-            while (Date.now() < deadline) {
-                if (blocked)
-                    throw changed();
-                if (failed)
+                const page = await browser.newPage();
+                page.setDefaultTimeout(timeout);
+                let blocked = false;
+                let failed = false;
+                await page.setRequestInterception(true);
+                page.on('request', request => {
+                    const sendsData = request.isNavigationRequest() || ['xhr', 'fetch'].includes(request.resourceType());
+                    if (sendsData && new URL(request.url()).origin !== url.origin) {
+                        // O portal carrega Analytics; bloquear esse acessório não invalida o resultado oficial.
+                        blocked = blocked || request.isNavigationRequest();
+                        void request.abort();
+                    }
+                    else {
+                        void request.continue();
+                    }
+                });
+                page.on('response', response => {
+                    if (['document', 'xhr', 'fetch'].includes(response.request().resourceType()) && response.status() >= 400)
+                        failed = true;
+                });
+                const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
+                if (response && !response.ok())
                     throw unavailable();
-                const state = await inspectPage(page, url.origin);
-                if (state.cards.length || state.empty) {
-                    return {
-                        placa, renavam, fonte: 'DER-MG', cobertura: coverage,
-                        filtros: {
-                            consulta: 'Placa e Renavam; número do auto não informado.',
-                            periodo: 'Aviso do portal: últimos 5 anos. Sem filtro adicional de datas.',
-                            pagamento: 'Sem filtro de pagamento; autos não equivalem a multas pendentes ou pagáveis.',
-                        },
-                        autos: state.cards.map(fields => parseCard(fields, placa)),
-                    };
+                await page.waitForSelector('body');
+                const initial = await inspectPage(page, url.origin);
+                if (initial.cards.length || initial.empty)
+                    throw changed();
+                try {
+                    await page.waitForSelector('input[name="placa"]', { visible: true, timeout });
+                    await page.waitForSelector('input[name="renavam"]', { visible: true, timeout });
                 }
-                busy = state.busy;
-                await new Promise(resolve => setTimeout(resolve, 200));
+                catch (_a) {
+                    await inspectPage(page, url.origin);
+                    throw changed();
+                }
+                const formAction = await page.$eval('input[name="placa"]', (element) => { var _a; return ((_a = element.closest('form')) === null || _a === void 0 ? void 0 : _a.getAttribute('action')) || ''; });
+                if (formAction && new URL(formAction, url.href).origin !== url.origin)
+                    throw changed();
+                const ready = await inspectPage(page, url.origin);
+                if (ready.cards.length || ready.empty)
+                    throw changed();
+                await page.type('input[name="placa"]', placa);
+                await inspectPage(page, url.origin);
+                await page.type('input[name="renavam"]', renavam);
+                await inspectPage(page, url.origin);
+                const buttons = await page.$$('button,input[type="submit"]');
+                let submitted = false;
+                for (const button of buttons) {
+                    const state = await button.evaluate((element) => ({
+                        text: (element.innerText || element.value || '').trim(),
+                        disabled: element.disabled,
+                        action: element.getAttribute('formaction'),
+                    }));
+                    if (state.text !== 'Consultar' || state.disabled)
+                        continue;
+                    if (state.action && new URL(state.action, url.href).origin !== url.origin)
+                        throw changed();
+                    await button.click();
+                    submitted = true;
+                    break;
+                }
+                if (!submitted)
+                    throw changed();
+                const deadline = Date.now() + timeout;
+                let busy = false;
+                while (Date.now() < deadline) {
+                    if (blocked)
+                        throw changed();
+                    if (failed)
+                        throw unavailable();
+                    const state = await inspectPage(page, url.origin);
+                    if (state.cards.length || state.empty) {
+                        return {
+                            placa, renavam, fonte: 'DER-MG', cobertura: coverage,
+                            filtros: {
+                                consulta: 'Placa e Renavam; número do auto não informado.',
+                                periodo: 'Aviso do portal: últimos 5 anos. Sem filtro adicional de datas.',
+                                pagamento: 'Sem filtro de pagamento; autos não equivalem a multas pendentes ou pagáveis.',
+                            },
+                            autos: state.cards.map(fields => parseCard(fields, placa)),
+                        };
+                    }
+                    busy = state.busy;
+                    await new Promise(resolve => setTimeout(resolve, 200));
+                }
+                if (busy)
+                    throw new PortalError('DER_MG_PORTAL_TIMEOUT', 'O DER-MG não concluiu a consulta no tempo esperado.', 504);
+                throw changed();
             }
-            if (busy)
-                throw new PortalError('DER_MG_PORTAL_TIMEOUT', 'O DER-MG não concluiu a consulta no tempo esperado.', 504);
-            throw changed();
-        }
-        finally {
-            await browser.close();
-        }
+            finally {
+                await browser.close();
+            }
+        });
     }
 }
 exports.derMg = new DerMg();

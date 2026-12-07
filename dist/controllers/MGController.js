@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.mg = exports.descreverErroDetranMG = void 0;
+const limiteNavegadores_1 = require("../utils/limiteNavegadores");
 const puppeteer_1 = __importDefault(require("puppeteer"));
 const validation_1 = __importDefault(require("../validations/validation"));
 const DERMGController_1 = require("./DERMGController");
@@ -139,28 +140,30 @@ class Mg {
     }
     async scrap(placa, renavam) {
         const url = new URL(process.env.MG_URL || serviceUrl);
-        const browser = await puppeteer_1.default.launch({ headless: 'new', timeout });
-        try {
-            const page = await browser.newPage();
-            page.setDefaultTimeout(timeout);
-            await navigate(page, url.href, url.origin);
-            const form = await findForm(page, url.origin);
-            const submit = form + ' :is(button[type="submit"],button:not([type]),input[type="submit"])';
-            if (!(await page.$(submit)))
-                throw changed();
-            const destination = await page.$eval(submit, el => { var _a; return el.getAttribute('formaction') || ((_a = el.closest('form')) === null || _a === void 0 ? void 0 : _a.action); });
-            if (!destination || new URL(destination, page.url()).origin !== url.origin)
-                throw changed();
-            if (await readResult(page))
-                throw changed();
-            await page.type(form + ' #placa', placa);
-            await page.type(form + ' #renavam', renavam);
-            await page.click(submit);
-            return { placa, renavam, multas: await readStatement(page, url.origin) };
-        }
-        finally {
-            await browser.close();
-        }
+        return limiteNavegadores_1.navegadoresPublicos.executar(async () => {
+            const browser = await puppeteer_1.default.launch({ headless: 'new', timeout });
+            try {
+                const page = await browser.newPage();
+                page.setDefaultTimeout(timeout);
+                await navigate(page, url.href, url.origin);
+                const form = await findForm(page, url.origin);
+                const submit = form + ' :is(button[type="submit"],button:not([type]),input[type="submit"])';
+                if (!(await page.$(submit)))
+                    throw changed();
+                const destination = await page.$eval(submit, el => { var _a; return el.getAttribute('formaction') || ((_a = el.closest('form')) === null || _a === void 0 ? void 0 : _a.action); });
+                if (!destination || new URL(destination, page.url()).origin !== url.origin)
+                    throw changed();
+                if (await readResult(page))
+                    throw changed();
+                await page.type(form + ' #placa', placa);
+                await page.type(form + ' #renavam', renavam);
+                await page.click(submit);
+                return { placa, renavam, multas: await readStatement(page, url.origin) };
+            }
+            finally {
+                await browser.close();
+            }
+        });
     }
 }
 exports.mg = new Mg();

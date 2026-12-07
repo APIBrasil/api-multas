@@ -1,3 +1,4 @@
+import { navegadoresPublicos } from '../utils/limiteNavegadores';
 import puppeteer, { Page } from 'puppeteer';
 import { Request, Response } from 'express';
 import validation from '../validations/validation';
@@ -129,24 +130,26 @@ class Mg {
 
     async scrap(placa: string, renavam: string) {
         const url = new URL(process.env.MG_URL || serviceUrl);
-        const browser = await puppeteer.launch({ headless: 'new', timeout });
-        try {
-            const page = await browser.newPage();
-            page.setDefaultTimeout(timeout);
-            await navigate(page, url.href, url.origin);
-            const form = await findForm(page, url.origin);
-            const submit = form + ' :is(button[type="submit"],button:not([type]),input[type="submit"])';
-            if (!(await page.$(submit))) throw changed();
-            const destination = await page.$eval(submit, el => el.getAttribute('formaction') || el.closest('form')?.action);
-            if (!destination || new URL(destination, page.url()).origin !== url.origin) throw changed();
-            if (await readResult(page)) throw changed();
-            await page.type(form + ' #placa', placa);
-            await page.type(form + ' #renavam', renavam);
-            await page.click(submit);
-            return { placa, renavam, multas: await readStatement(page, url.origin) };
-        } finally {
-            await browser.close();
-        }
+        return navegadoresPublicos.executar(async () => {
+            const browser = await puppeteer.launch({ headless: 'new', timeout });
+            try {
+                const page = await browser.newPage();
+                page.setDefaultTimeout(timeout);
+                await navigate(page, url.href, url.origin);
+                const form = await findForm(page, url.origin);
+                const submit = form + ' :is(button[type="submit"],button:not([type]),input[type="submit"])';
+                if (!(await page.$(submit))) throw changed();
+                const destination = await page.$eval(submit, el => el.getAttribute('formaction') || el.closest('form')?.action);
+                if (!destination || new URL(destination, page.url()).origin !== url.origin) throw changed();
+                if (await readResult(page)) throw changed();
+                await page.type(form + ' #placa', placa);
+                await page.type(form + ' #renavam', renavam);
+                await page.click(submit);
+                return { placa, renavam, multas: await readStatement(page, url.origin) };
+            } finally {
+                await browser.close();
+            }
+        });
     }
 }
 

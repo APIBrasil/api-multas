@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.editaisDerMG = exports.descreverErroEditaisDerMG = void 0;
+const limiteNavegadores_1 = require("./limiteNavegadores");
 const puppeteer_1 = __importDefault(require("puppeteer"));
 const cheerio_1 = require("cheerio");
 const serviceUrl = 'https://der.mg.gov.br/multas/editais-de-autuacao-penalidade-apos-15-de-junho-de-2021';
@@ -90,93 +91,95 @@ class EditaisDerMG {
         const url = new URL(process.env.MG_DER_EDITAIS_URL || serviceUrl);
         if (!['http:', 'https:'].includes(url.protocol))
             throw changed();
-        const browser = await puppeteer_1.default.launch({ headless: 'new', timeout });
-        try {
-            const page = await browser.newPage();
-            page.setDefaultTimeout(timeout);
-            const session = await page.target().createCDPSession();
-            await session.send('Page.setDownloadBehavior', { behavior: 'deny' });
-            let failure;
-            let request;
-            let expected;
-            let finished = false;
-            await page.setRequestInterception(true);
-            page.on('request', incoming => {
-                if ((incoming.isNavigationRequest() || ['xhr', 'fetch'].includes(incoming.resourceType())) && new URL(incoming.url()).origin !== url.origin) {
-                    if (incoming.isNavigationRequest())
-                        failure = changed();
-                    void incoming.abort();
-                    return;
-                }
-                if (isSearch(incoming, url.origin)) {
-                    const body = new URLSearchParams(incoming.postData());
-                    if (request || incoming.method() !== 'POST' || body.get('placa') !== placa || body.get('data') !== '')
-                        failure = changed();
-                    request = incoming;
-                }
-                void incoming.continue();
-            });
-            page.on('requestfailed', incoming => { if (incoming === request)
-                failure = unavailable(); });
-            page.on('response', async (response) => {
-                if (response.request() !== request)
-                    return;
-                try {
-                    if (!response.ok())
-                        throw unavailable();
-                    let html = await response.text();
-                    if (html.trim().startsWith('"')) {
-                        const decoded = JSON.parse(html);
-                        if (typeof decoded !== 'string')
-                            throw changed();
-                        html = decoded;
+        return limiteNavegadores_1.navegadoresPublicos.executar(async () => {
+            const browser = await puppeteer_1.default.launch({ headless: 'new', timeout });
+            try {
+                const page = await browser.newPage();
+                page.setDefaultTimeout(timeout);
+                const session = await page.target().createCDPSession();
+                await session.send('Page.setDownloadBehavior', { behavior: 'deny' });
+                let failure;
+                let request;
+                let expected;
+                let finished = false;
+                await page.setRequestInterception(true);
+                page.on('request', incoming => {
+                    if ((incoming.isNavigationRequest() || ['xhr', 'fetch'].includes(incoming.resourceType())) && new URL(incoming.url()).origin !== url.origin) {
+                        if (incoming.isNavigationRequest())
+                            failure = changed();
+                        void incoming.abort();
+                        return;
                     }
-                    expected = readSummary(html, placa);
-                }
-                catch (error) {
-                    failure = error instanceof PortalError ? error : unavailable();
-                }
-                finally {
-                    finished = true;
-                }
-            });
-            const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
-            if (!(response === null || response === void 0 ? void 0 : response.ok()))
-                throw unavailable();
-            await inspectPage(page, url.origin);
-            if (!await page.$('#placa') || !await page.$('#data') || !await page.$('#pesquisar') || !await page.$('#resultado'))
-                throw changed();
-            await page.$eval('#data', (element) => { element.value = ''; element.dispatchEvent(new Event('change', { bubbles: true })); });
-            await page.type('#placa', placa);
-            await inspectPage(page, url.origin);
-            await page.click('#pesquisar');
-            const deadline = Date.now() + timeout;
-            while (Date.now() < deadline) {
-                if (failure)
-                    throw failure;
-                await inspectPage(page, url.origin);
-                if (finished && expected) {
-                    const html = await page.$eval('#resultado', (element) => element.innerHTML);
-                    let visible;
+                    if (isSearch(incoming, url.origin)) {
+                        const body = new URLSearchParams(incoming.postData());
+                        if (request || incoming.method() !== 'POST' || body.get('placa') !== placa || body.get('data') !== '')
+                            failure = changed();
+                        request = incoming;
+                    }
+                    void incoming.continue();
+                });
+                page.on('requestfailed', incoming => { if (incoming === request)
+                    failure = unavailable(); });
+                page.on('response', async (response) => {
+                    if (response.request() !== request)
+                        return;
                     try {
-                        visible = readSummary(html, placa);
+                        if (!response.ok())
+                            throw unavailable();
+                        let html = await response.text();
+                        if (html.trim().startsWith('"')) {
+                            const decoded = JSON.parse(html);
+                            if (typeof decoded !== 'string')
+                                throw changed();
+                            html = decoded;
+                        }
+                        expected = readSummary(html, placa);
                     }
-                    catch (_a) {
-                        // O jQuery pode terminar a rede antes de substituir o resultado provisório.
+                    catch (error) {
+                        failure = error instanceof PortalError ? error : unavailable();
                     }
-                    if (JSON.stringify(visible) === JSON.stringify(expected)) {
-                        return { fonte: 'DER-MG', cobertura, publicacoes: expected.publicacoes, ocorrencias: [], aitsConfirmados: false };
+                    finally {
+                        finished = true;
                     }
+                });
+                const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
+                if (!(response === null || response === void 0 ? void 0 : response.ok()))
+                    throw unavailable();
+                await inspectPage(page, url.origin);
+                if (!await page.$('#placa') || !await page.$('#data') || !await page.$('#pesquisar') || !await page.$('#resultado'))
+                    throw changed();
+                await page.$eval('#data', (element) => { element.value = ''; element.dispatchEvent(new Event('change', { bubbles: true })); });
+                await page.type('#placa', placa);
+                await inspectPage(page, url.origin);
+                await page.click('#pesquisar');
+                const deadline = Date.now() + timeout;
+                while (Date.now() < deadline) {
+                    if (failure)
+                        throw failure;
+                    await inspectPage(page, url.origin);
+                    if (finished && expected) {
+                        const html = await page.$eval('#resultado', (element) => element.innerHTML);
+                        let visible;
+                        try {
+                            visible = readSummary(html, placa);
+                        }
+                        catch (_a) {
+                            // O jQuery pode terminar a rede antes de substituir o resultado provisório.
+                        }
+                        if (JSON.stringify(visible) === JSON.stringify(expected)) {
+                            return { fonte: 'DER-MG', cobertura, publicacoes: expected.publicacoes, ocorrencias: [], aitsConfirmados: false };
+                        }
+                    }
+                    await new Promise(resolve => setTimeout(resolve, 100));
                 }
-                await new Promise(resolve => setTimeout(resolve, 100));
+                if (finished)
+                    throw changed();
+                throw new PortalError('DER_MG_EDITAIS_TIMEOUT', 'Os editais do DER-MG não concluíram a consulta no tempo esperado.', 504);
             }
-            if (finished)
-                throw changed();
-            throw new PortalError('DER_MG_EDITAIS_TIMEOUT', 'Os editais do DER-MG não concluíram a consulta no tempo esperado.', 504);
-        }
-        finally {
-            await browser.close();
-        }
+            finally {
+                await browser.close();
+            }
+        });
     }
 }
 exports.editaisDerMG = new EditaisDerMG();

@@ -1,4 +1,5 @@
 import { dataValida } from './periodoDiarioMG';
+import type { ResultadoFiscalMG } from './extratoSefMG';
 
 export type OcorrenciaMulta = {
     dataHoraMulta: string | null;
@@ -10,6 +11,8 @@ export type OcorrenciaMulta = {
     local: string | null;
     uf: string | null;
     valor: number | null;
+    orgaoAutuador?: string | null;
+    valorAPagar?: number | null;
 };
 
 type AutoDerMG = { numero_auto?: unknown; data_infracao?: unknown; descricao?: unknown; local?: unknown; uf?: unknown; valor?: unknown };
@@ -83,17 +86,39 @@ export function ocorrenciasDiarioMG(publicacoes: readonly PublicacaoDiarioMG[]):
     return [...ocorrencias.values()];
 }
 
+function somarValoresConhecidos(valores: readonly (number | null)[]): number | null {
+    const conhecidos = valores.filter((valor): valor is number => valor !== null);
+    if (!conhecidos.length) return null;
+    const centavos = conhecidos.reduce((total, valor) => total + Math.round(valor * 100), 0);
+    return Number.isSafeInteger(centavos) ? centavos / 100 : null;
+}
+
+function incluirTotalConhecido(grupo: ResultadoFiscalMG['debitosIPVA']) {
+    // Ocorrências fiscais já representam cobranças confirmadas; um exercício desconhecido não apaga essa soma.
+    const totalDebitoConhecido = grupo.totalDebito ?? somarValoresConhecidos(grupo.ocorrencia?.map(item => item.valor) ?? []);
+    return { ...grupo, totalDebitoConhecido };
+}
+
 export function montarDadosDebitosMG(
     placa: string, renavam: string | null, ocorrencias: OcorrenciaMulta[] | null, publicacoes: readonly PublicacaoDiarioMG[] = [],
+    fiscal: ResultadoFiscalMG | null = null,
 ) {
     const chassis = new Set(publicacoes.flatMap(publicacao => publicacao.chassis ?? []));
     const chassi = chassis.size === 1 ? [...chassis][0] : null;
+    const debitosIPVA = incluirTotalConhecido(fiscal?.debitosIPVA ?? { ocorrencia: null, totalDebito: null });
+    const debitosLicenciamento = incluirTotalConhecido(fiscal?.debitosLicenciamento ?? { ocorrencia: null, totalDebito: null });
+    // A orquestração já concilia os autos; valor nominal não comprova cobrança atual.
+    const totalMultasConhecido = ocorrencias?.length === 0 ? 0 :
+        somarValoresConhecidos(ocorrencias?.map(item => valorInformado(item.valorAPagar)) ?? []);
+    const totalDebitoConhecido = somarValoresConhecidos([
+        debitosIPVA.totalDebitoConhecido, debitosLicenciamento.totalDebitoConhecido, totalMultasConhecido,
+    ]);
     return {
-        dadosDoVeiculo: { chassi, placa, renavam, totalDebito: null },
+        dadosDoVeiculo: { chassi, placa, renavam, totalDebito: null, totalDebitoConhecido },
         debitosDPVAT: { ocorrencia: null, totalDebito: null },
-        debitosIPVA: { ocorrencia: null, totalDebito: null },
-        debitosLicenciamento: { ocorrencia: null, totalDebito: null },
-        debitosMultas: { ocorrencia: ocorrencias, quantidade: ocorrencias?.length ?? null, totalDebito: null },
+        debitosIPVA,
+        debitosLicenciamento,
+        debitosMultas: { ocorrencia: ocorrencias, quantidade: ocorrencias?.length ?? null, totalDebito: null, totalDebitoConhecido: totalMultasConhecido },
         outrosDebitos: { ocorrencia: null, totalDebito: null },
         pdf: null,
         restricoes: null,

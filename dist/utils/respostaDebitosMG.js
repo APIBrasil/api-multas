@@ -70,16 +70,37 @@ function ocorrenciasDiarioMG(publicacoes) {
     return [...ocorrencias.values()];
 }
 exports.ocorrenciasDiarioMG = ocorrenciasDiarioMG;
-function montarDadosDebitosMG(placa, renavam, ocorrencias, publicacoes = []) {
-    var _a;
+function somarValoresConhecidos(valores) {
+    const conhecidos = valores.filter((valor) => valor !== null);
+    if (!conhecidos.length)
+        return null;
+    const centavos = conhecidos.reduce((total, valor) => total + Math.round(valor * 100), 0);
+    return Number.isSafeInteger(centavos) ? centavos / 100 : null;
+}
+function incluirTotalConhecido(grupo) {
+    var _a, _b, _c;
+    // Ocorrências fiscais já representam cobranças confirmadas; um exercício desconhecido não apaga essa soma.
+    const totalDebitoConhecido = (_a = grupo.totalDebito) !== null && _a !== void 0 ? _a : somarValoresConhecidos((_c = (_b = grupo.ocorrencia) === null || _b === void 0 ? void 0 : _b.map(item => item.valor)) !== null && _c !== void 0 ? _c : []);
+    return { ...grupo, totalDebitoConhecido };
+}
+function montarDadosDebitosMG(placa, renavam, ocorrencias, publicacoes = [], fiscal = null) {
+    var _a, _b, _c, _d;
     const chassis = new Set(publicacoes.flatMap(publicacao => { var _a; return (_a = publicacao.chassis) !== null && _a !== void 0 ? _a : []; }));
     const chassi = chassis.size === 1 ? [...chassis][0] : null;
+    const debitosIPVA = incluirTotalConhecido((_a = fiscal === null || fiscal === void 0 ? void 0 : fiscal.debitosIPVA) !== null && _a !== void 0 ? _a : { ocorrencia: null, totalDebito: null });
+    const debitosLicenciamento = incluirTotalConhecido((_b = fiscal === null || fiscal === void 0 ? void 0 : fiscal.debitosLicenciamento) !== null && _b !== void 0 ? _b : { ocorrencia: null, totalDebito: null });
+    // A orquestração já concilia os autos; valor nominal não comprova cobrança atual.
+    const totalMultasConhecido = (ocorrencias === null || ocorrencias === void 0 ? void 0 : ocorrencias.length) === 0 ? 0 :
+        somarValoresConhecidos((_c = ocorrencias === null || ocorrencias === void 0 ? void 0 : ocorrencias.map(item => valorInformado(item.valorAPagar))) !== null && _c !== void 0 ? _c : []);
+    const totalDebitoConhecido = somarValoresConhecidos([
+        debitosIPVA.totalDebitoConhecido, debitosLicenciamento.totalDebitoConhecido, totalMultasConhecido,
+    ]);
     return {
-        dadosDoVeiculo: { chassi, placa, renavam, totalDebito: null },
+        dadosDoVeiculo: { chassi, placa, renavam, totalDebito: null, totalDebitoConhecido },
         debitosDPVAT: { ocorrencia: null, totalDebito: null },
-        debitosIPVA: { ocorrencia: null, totalDebito: null },
-        debitosLicenciamento: { ocorrencia: null, totalDebito: null },
-        debitosMultas: { ocorrencia: ocorrencias, quantidade: (_a = ocorrencias === null || ocorrencias === void 0 ? void 0 : ocorrencias.length) !== null && _a !== void 0 ? _a : null, totalDebito: null },
+        debitosIPVA,
+        debitosLicenciamento,
+        debitosMultas: { ocorrencia: ocorrencias, quantidade: (_d = ocorrencias === null || ocorrencias === void 0 ? void 0 : ocorrencias.length) !== null && _d !== void 0 ? _d : null, totalDebito: null, totalDebitoConhecido: totalMultasConhecido },
         outrosDebitos: { ocorrencia: null, totalDebito: null },
         pdf: null,
         restricoes: null,

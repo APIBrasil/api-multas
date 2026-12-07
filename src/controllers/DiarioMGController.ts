@@ -1,3 +1,4 @@
+import { navegadoresPublicos } from '../utils/limiteNavegadores';
 import puppeteer, { HTTPRequest, Page } from 'puppeteer';
 import { Request, Response } from 'express';
 import { lerAutosPublicados } from '../utils/lerAutosPublicados';
@@ -258,37 +259,39 @@ class DiarioMg {
         const base = new URL(process.env.MG_DIARIO_URL || serviceUrl);
         if (!['http:', 'https:'].includes(base.protocol)) throw changed();
         const terms = [plate, plate.slice(0, 3) + '-' + plate.slice(3)];
-        const browser = await puppeteer.launch({ headless: 'new', timeout });
-        try {
-            const publications = new Map<string, Publication>();
-            const urls: string[] = [];
-            const pagesByTerm: Record<string, number> = {};
-            for (const term of terms) {
-                const page = await browser.newPage();
-                page.setDefaultTimeout(timeout);
-                const url = searchUrl(base, term, from, to);
-                urls.push(url.href);
-                try {
-                    const result = await search(page, url, plate, term, from, to);
-                    pagesByTerm[term] = result.pages;
-                    for (const publication of result.publications) {
-                        const key = `${publication.data}|${publication.caderno}|${publication.pagina}`;
-                        if (!publications.has(key) || publication.url) publications.set(key, publication);
+        return navegadoresPublicos.executar(async () => {
+            const browser = await puppeteer.launch({ headless: 'new', timeout });
+            try {
+                const publications = new Map<string, Publication>();
+                const urls: string[] = [];
+                const pagesByTerm: Record<string, number> = {};
+                for (const term of terms) {
+                    const page = await browser.newPage();
+                    page.setDefaultTimeout(timeout);
+                    const url = searchUrl(base, term, from, to);
+                    urls.push(url.href);
+                    try {
+                        const result = await search(page, url, plate, term, from, to);
+                        pagesByTerm[term] = result.pages;
+                        for (const publication of result.publications) {
+                            const key = `${publication.data}|${publication.caderno}|${publication.pagina}`;
+                            if (!publications.has(key) || publication.url) publications.set(key, publication);
+                        }
+                    } finally {
+                        await page.close();
                     }
-                } finally {
-                    await page.close();
                 }
+                return {
+                    placa: plate, fonte: source, cobertura: coverage,
+                    filtros: { dataInicial: from, dataFinal: to, caderno: notebook, termos: terms },
+                    publicacoes: await lerAutosPublicados(browser, [...publications.values()], plate), parcial: false,
+                    paginacao: { paginasPorGrafia: pagesByTerm, tamanhoPagina: pageSize },
+                    urlsConsultadas: urls,
+                };
+            } finally {
+                await browser.close();
             }
-            return {
-                placa: plate, fonte: source, cobertura: coverage,
-                filtros: { dataInicial: from, dataFinal: to, caderno: notebook, termos: terms },
-                publicacoes: await lerAutosPublicados(browser, [...publications.values()], plate), parcial: false,
-                paginacao: { paginasPorGrafia: pagesByTerm, tamanhoPagina: pageSize },
-                urlsConsultadas: urls,
-            };
-        } finally {
-            await browser.close();
-        }
+        });
     }
 }
 
