@@ -6,13 +6,14 @@ const axios = require('axios');
 const raiz = resolve(__dirname, '..');
 const ufs = new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '));
 const timeoutPadraoMs = 15 * 60 * 1000;
-const ajuda = `Consulta simultânea de multas — POST /multas
+const ajuda = `Consulta simultânea de multas — POST /multas ou /multas/nacional
 
 Uso: npm run consultar:multas -- [opções]
 
   --concorrencia N      Requisições em andamento (padrão: 3; use 100 para todo o lote)
   --timeout-ms N        Prazo por requisição, incluindo o corpo (padrão: 900000)
   --url URL             Base da API (MULTAS_API_URL ou http://localhost:PORT)
+  --nacional            Usar /multas/nacional com as fontes públicas alternativas
   --uf AL,MG            Filtrar UFs
   --placa QTT1E18       Filtrar placas, separadas por vírgula
   --limite N            Limitar veículos após os filtros
@@ -45,7 +46,7 @@ function lerOpcoes() {
         concorrencia: { type: 'string' }, 'timeout-ms': { type: 'string' }, url: { type: 'string' },
         uf: { type: 'string' }, placa: { type: 'string' }, limite: { type: 'string' },
         arquivo: { type: 'string' }, saida: { type: 'string' },
-        'salvar-respostas': { type: 'boolean' }, simular: { type: 'boolean' }, help: { type: 'boolean' },
+        'salvar-respostas': { type: 'boolean' }, simular: { type: 'boolean' }, help: { type: 'boolean' }, nacional: { type: 'boolean' },
     } });
     if (values.help) return { ajuda: true };
     require('dotenv').config({ path: join(raiz, '.env') });
@@ -53,13 +54,14 @@ function lerOpcoes() {
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
         throw new Error('Informe a URL base HTTP(S), sem credenciais, query ou fragmento.');
     }
-    url.pathname = url.pathname.replace(/\/$/, '') + '/multas';
+    url.pathname = url.pathname.replace(/\/$/, '') + (values.nacional ? '/multas/nacional' : '/multas');
     const filtrosUf = values.uf?.toUpperCase().split(',').map(uf => uf.trim());
     const filtrosPlaca = values.placa?.toUpperCase().split(',').map(placa => placa.trim());
     if (filtrosUf?.some(uf => !ufs.has(uf))) throw new Error('Filtro de UF inválido.');
     if (filtrosPlaca?.some(placa => !/^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(placa))) throw new Error('Filtro de placa inválido.');
     return {
         endpoint: url.href,
+        nacional: values.nacional === true,
         token: process.env.MULTAS_API_TOKEN || process.env.TOKEN,
         concorrencia: inteiroPositivo(values.concorrencia, '--concorrencia', 3),
         timeoutMs: inteiroPositivo(values['timeout-ms'], '--timeout-ms', timeoutPadraoMs, 2147483647),
@@ -92,9 +94,13 @@ function lerVeiculos(opcoes) {
     return selecionados;
 }
 
-function contratoValido(corpo) {
+function contratoValido(corpo, veiculo, nacional) {
     const multas = corpo?.data?.debitosMultas;
     const consulta = corpo?.consulta;
+    const identidade = corpo?.data?.dadosDoVeiculo;
+    if (nacional && (consulta?.perfil !== 'nacional' || !identidade)) return false;
+    if (identidade && (typeof identidade.placa !== 'string' || identidade.placa.trim().replace('-', '').toUpperCase() !== veiculo.placa ||
+        typeof identidade.renavam !== 'string' || !/^\d{9,11}$/.test(identidade.renavam) || identidade.renavam.padStart(11, '0') !== veiculo.renavam)) return false;
     if (!multas || !consulta || !['parcial', 'inconclusiva'].includes(consulta.status)
         || typeof consulta.coberturaNacionalCompleta !== 'boolean'
         || !Array.isArray(consulta.fontesConsultadas) || !Array.isArray(consulta.fontesIndisponiveis)) return false;
@@ -157,14 +163,14 @@ async function consultar(veiculo, opcoes) {
         resultado.coberturaNacionalCompleta = typeof consulta?.coberturaNacionalCompleta === 'boolean' ? consulta.coberturaNacionalCompleta : null;
         resultado.fontesConsultadas = Array.isArray(consulta?.fontesConsultadas) ? consulta.fontesConsultadas : [];
         resultado.fontesIndisponiveis = Array.isArray(consulta?.fontesIndisponiveis) ? consulta.fontesIndisponiveis : [];
-        const valido = contratoValido(corpo);
+        const valido = contratoValido(corpo, veiculo, opcoes.nacional);
         const inconclusivaEsperada = resposta.status === 502 && valido && consulta.status === 'inconclusiva';
         if ((resposta.status < 200 || resposta.status >= 300) && !inconclusivaEsperada) {
             resultado.resultado = 'erro_http';
             resultado.erro = `HTTP ${resposta.status}`;
         } else if (!valido) {
             resultado.resultado = 'resposta_invalida';
-            resultado.erro = 'JSON fora do contrato de POST /multas.';
+            resultado.erro = 'JSON fora do contrato de consulta de multas.';
         } else {
             resultado.resultado = classificarConsulta(corpo);
             resultado.quantidade = corpo.data.debitosMultas.quantidade;

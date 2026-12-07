@@ -91,6 +91,41 @@ test('envia o contrato correto em paralelo, respeita o limite e preserva zeros d
     assert.equal(JSON.parse(readFileSync(join(resultado.diretorio, 'AL-AAA1A01.json'), 'utf8')).data.debitosMultas.quantidade, 2);
 });
 
+/** O mesmo lote deve poder exercitar as novas fontes, sem consultar a rota antiga por engano. */
+test('opção nacional envia o lote para a nova rota preservando placa e Renavam', async t => {
+    const resultado = await executar(t, veiculos.slice(0, 1), async (_req, res) => {
+        res.setHeader('Content-Type', 'application/json');
+        const corpo = resposta(1);
+        corpo.data.dadosDoVeiculo = { placa: veiculos[0].placa, renavam: veiculos[0].renavam };
+        corpo.consulta.perfil = 'nacional';
+        res.end(JSON.stringify(corpo));
+    }, ['--nacional']);
+    assert.equal(resultado.codigo, 0, resultado.stderr);
+    assert.equal(resultado.requisicoes[0].url, '/multas/nacional');
+    assert.deepEqual(resultado.requisicoes[0].corpo, { placa: veiculos[0].placa, renavam: veiculos[0].renavam });
+    assert.equal(resultado.requisicoes[0].token, token);
+});
+
+/** Um resultado de outro veículo ou da rota antiga não pode validar o teste nacional. */
+test('lote nacional rejeita identidade divergente ou perfil ausente antes de contar sucesso', async t => {
+    for (const alteracao of ['placa', 'renavam', 'perfil', 'identidade_ausente']) {
+        const resultado = await executar(t, veiculos.slice(0, 1), async (_req, res) => {
+            const corpo = resposta(0);
+            corpo.data.dadosDoVeiculo = { placa: veiculos[0].placa, renavam: veiculos[0].renavam };
+            corpo.consulta.perfil = 'nacional';
+            if (alteracao === 'placa') corpo.data.dadosDoVeiculo.placa = 'ERR1A01';
+            if (alteracao === 'renavam') corpo.data.dadosDoVeiculo.renavam = '99999999999';
+            if (alteracao === 'perfil') delete corpo.consulta.perfil;
+            if (alteracao === 'identidade_ausente') delete corpo.data.dadosDoVeiculo;
+            res.end(JSON.stringify(corpo));
+        }, ['--nacional']);
+        assert.equal(resultado.codigo, 1, alteracao);
+        assert.equal(resultado.resumo.resultados[0].resultado, 'resposta_invalida');
+        assert.equal(resultado.resumo.resultados[0].quantidade, null);
+        assert.equal(resultado.resumo.resumo.sucessos, 0);
+    }
+});
+
 /** Saldo fiscal zero não confirma ausência de multas, e o 502 contratual precisa conservar sua causa. */
 test('classifica multas desconhecidas no HTTP 200 e consulta inconclusiva no HTTP 502', async t => {
     const resultado = await executar(t, veiculos.slice(0, 2), async (_req, res, numero) => {

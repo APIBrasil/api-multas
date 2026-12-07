@@ -22,7 +22,6 @@
 		"@types/user-agents": "^1.0.2",
 		"concurrently": "^7.5.0",
 		"nodemon": "^2.0.22",
-		"pdfjs-dist": "6.5.438",
 		"typedoc": "^0.23.21",
 		"typescript": "^4.9.3"
 	},
@@ -41,6 +40,7 @@
 		"dotenv": "^16.3.1",
 		"express": "^4.18.2",
 		"link-module-alias": "^1.2.0",
+		"pdfjs-dist": "6.5.438",
 		"pdfkit": "0.21.0",
 		"playwright-core": "1.62.0",
 		"puppeteer": "^21.2.1",

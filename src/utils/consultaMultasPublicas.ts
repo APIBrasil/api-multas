@@ -8,6 +8,8 @@ import { acervoUberlandia, descreverErroAcervoUberlandia } from './acervoUberlan
 import { diarioMunicipalAMM, descreverErroDiarioMunicipalAMM } from './diarioMunicipalAMM';
 import { editaisSantos, descreverErroEditaisSantos } from './editaisSantos';
 import { multasDetranCE, descreverErroMultasDetranCE } from './multasDetranCE';
+import { fontesNacionais } from './consultaFontesNacionais';
+import type { PerfilConsultaPublica } from './chaveConsultaPublica';
 import { consultarFiscalMG, validarValidadeFiscal } from './consultaFiscalMG';
 import { gerarRelatorioPdf } from './relatorioConsultaPdf';
 import { publicarRelatorioPdf } from './armazenamentoRelatoriosPdf';
@@ -153,6 +155,7 @@ export async function consultarMultasPublicas(
     entrada: EntradaConsultaPublica,
     consultarDetran: typeof mg.scrap = (placa, renavam) => mg.scrap(placa, renavam),
     descreverDetran: DescreverErro = descreverErroDetranMG,
+    perfil: PerfilConsultaPublica = 'publica',
 ) {
     const { placa, renavam, dataInicial, dataFinal, incluirPagas } = entrada;
     const diagnostico: DiagnosticoConsulta = { falhas: new Set(), fontesConsultadas: new Set() };
@@ -160,13 +163,16 @@ export async function consultarMultasPublicas(
         if (renavam) diagnostico.fontesConsultadas.add('SEF-MG');
         return consultarFiscalMG(placa, renavam);
     };
-    const [der, detran, diarios, consultaFiscal, ceara] = await Promise.all([
+    const [der, detran, diarios, consultaFiscal, ceara, nacionais] = await Promise.all([
         renavam ? consultarFonte('DER-MG', () => derMg.scrap(placa, renavam), descreverErroDerMG, diagnostico) : undefined,
-        renavam ? consultarFonte('DETRAN-MG', () => consultarDetran(placa, renavam), descreverDetran, diagnostico) : undefined,
+        renavam && perfil === 'publica' ? consultarFonte('DETRAN-MG', () => consultarDetran(placa, renavam), descreverDetran, diagnostico) : undefined,
         consultarDiarios(placa, dataInicial, dataFinal, diagnostico),
         consultarFiscal(),
         renavam ? consultarFonte('DETRAN-CE', () => multasDetranCE.consultar(placa, renavam), descreverErroMultasDetranCE, diagnostico) : undefined,
+        perfil === 'nacional' ? fontesNacionais.consultar(entrada) : undefined,
     ]);
+    for (const fonte of nacionais?.fontesConsultadas ?? []) diagnostico.fontesConsultadas.add(fonte);
+    for (const falha of nacionais?.falhas ?? []) diagnostico.falhas.add(falha);
     const [diario, uberlandia, amm, acervo, santos] = diarios;
     const placaAnterior = obterPlacaAnteriorConfirmada(der, placa, renavam);
     const [diarioAnterior, uberlandiaAnterior, ammAnterior, acervoAnterior, santosAnterior] = placaAnterior
@@ -177,6 +183,7 @@ export async function consultarMultasPublicas(
     const publicacoes = [...(diario?.publicacoes ?? []), ...(diarioAnterior?.publicacoes ?? [])];
     const autos = unirOcorrencias([
         ...(ceara?.ocorrencias ?? []),
+        ...(nacionais?.ocorrencias ?? []),
         ...ocorrenciasDerMG(der?.autos ?? []),
         ...ocorrenciasDetranMG(detran?.multas ?? []),
         ...ocorrenciasDiarioMG(publicacoes),
@@ -193,10 +200,10 @@ export async function consultarMultasPublicas(
     const ocorrencias = await conferirAutosMunicipais(autos, placa, renavam, incluirPagas, diagnostico);
     const lista = ocorrencias.length || detran ? ocorrencias : null;
     // A ausência no CE é restrita a essa fonte; sozinha não resolve a consulta agregada.
-    const resultadosPorFonte = ceara ? [{
+    const resultadosPorFonte = [...(ceara ? [{
         fonte: ceara.fonte, quantidade: ceara.quantidade,
         totalAPagarConhecido: ceara.totalAPagarConhecido, abrangencia: 'fonte_consultada',
-    }] : [];
+    }] : []), ...(nacionais?.resultadosPorFonte ?? [])];
     const fiscal = validarValidadeFiscal(consultaFiscal);
     const data = montarDadosDebitosMG(placa, renavam ?? null, lista, publicacoes, fiscal.resultado);
     // Buscas vazias em acervos parciais não confirmam a ausência de débitos do veículo.
@@ -226,4 +233,8 @@ export async function consultarMultasPublicas(
         data: { ...data, pdf },
         fiscal, falhas: diagnostico.falhas, temDados, fontesConsultadas, resultadosPorFonte,
     };
+}
+
+export function consultarMultasNacionais(entrada: EntradaConsultaPublica) {
+    return consultarMultasPublicas(entrada, undefined, undefined, 'nacional');
 }

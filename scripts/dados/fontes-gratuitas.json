@@ -1,0 +1,1620 @@
+{
+  "versao": 1,
+  "verificadoEm": "2026-12-07",
+  "escopo": "Fontes examinadas na pesquisa nacional de alternativas gratuitas. Não é inventário completo dos adaptadores da aplicação nem certificação de cobertura integral nas 27 UFs.",
+  "criterioGratuidade": "Pesquisa e validação executadas sem API comercial, solver de CAPTCHA, proxy pago ou credencial contratada. Acesso público observado não garante disponibilidade futura nem elimina recursos locais de processamento e armazenamento.",
+  "interpretacao": {
+    "uf": "UF do órgão ou publicador pesquisado; BR identifica fontes federais ou compartilhadas. Não restringe a UF dos veículos presentes nos registros.",
+    "integrada": "Existe adaptador nesta aplicação para a fonte descrita; consultar suas limitações. Não significa cobertura de todos os dados do portal.",
+    "acesso": "automatico_sem_credencial registra acesso público observado; captcha e login identificam exigência do fluxo; inconclusivo indica acesso ou consulta ainda não demonstrados.",
+    "validacao": "Nível da evidência obtida: localizar página, observar formulário ou índice, extrair documento ou concluir consulta. GET 200 isolado não comprova consulta veicular.",
+    "descobertaPorPlaca": "true: documento amostrado contém placa/AIT ou consulta identificada foi concluída; false: a amostra examinada não permite associação por placa; null: etapa necessária ainda não validada. Não informa cobertura completa nem dívida atual.",
+    "campos": "Campos observados ou anunciados, qualificados pela evidência e validação de cada fonte. Campos de entrada e retorno podem ser indicados separadamente.",
+    "hashEvidenciaSha256": "Hash do conteúdo coletado na validação local, quando registrado. Mudança do documento ou de uma página de erro pode alterar esse hash.",
+    "limites": "Restrições que devem acompanhar qualquer reutilização ou integração da fonte."
+  },
+  "fontes": [
+    {
+      "id": "ac-detran-editais-consulta",
+      "uf": "AC",
+      "orgao": "Detran-AC",
+      "tipo": "consulta",
+      "url": "https://www.detran.ac.gov.br/infracoes-multas/editais-de-notificacao/",
+      "urlEvidencia": "https://www.ac.getran.com.br/site/apps/multa/filtroplacarenavam-consultaedital.jsp",
+      "campos": [
+        "placa",
+        "renavam"
+      ],
+      "acesso": "captcha",
+      "validacao": "formulario_observado",
+      "evidencia": "Nova descoberta: clicar no serviço oficial revelou iframe de consulta de editais separado do login de débitos. GET 200, campos placa/Renavam e integração reCAPTCHA no HTML.",
+      "limites": [
+        "Nenhuma submissão. Nomes dos campos são gerados por sessão; não confundir ausência de Gov.br na entrada com automação sem CAPTCHA ou extrato estadual completo."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "ac-rbtrans-editais",
+      "uf": "AC",
+      "orgao": "RBTRANS / Rio Branco",
+      "tipo": "editais",
+      "url": "https://www.riobranco.ac.gov.br/",
+      "urlEvidencia": "https://www.riobranco.ac.gov.br/wp-content/uploads/2026/02/PMRB-RBTRANS-EDITAL-DE-NOTIFICACAO-DE-AUTUACAO-POR-INFRACAO-DE-TRANSITO-01.2026.pdf",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "prazo_notificacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Edital 1/2026, nove páginas. PDF oficial reaberto na pesquisa web; extração local integral e 465 registros candidatos já documentados na rodada anterior.",
+      "limites": [
+        "Fonte municipal e histórica. Catálogo completo e descoberta incremental ainda pendentes; publicação não comprova saldo. Fonte já conhecida, incluída para consolidar a cobertura AC."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "al-arapiraca-smtt",
+      "uf": "AL",
+      "orgao": "SMTT Arapiraca",
+      "tipo": "editais",
+      "url": "https://transparencia.arapiraca.al.gov.br/relatorio_gerencial?orgao=19",
+      "urlEvidencia": "https://transparencia.arapiraca.al.gov.br/relatorio_geral/219/arquivo/237/download?download=1",
+      "campos": [
+        "data",
+        "placa",
+        "auto",
+        "codigo_desdobramento"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Índice atual declara 17 registros e link Próximo para page=2. Editais NA 8/NIP 9 publicados 12/11/2026. NA 8 baixado:1204853 bytes,23 páginas; cabeçalho declara 638 autuações.",
+      "limites": [
+        "Paginação completa do catálogo não percorrida",
+        "Amostra municipal e histórica; nenhuma placa fornecida encontrada",
+        "Não comprova pagamento"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "al-detran-editais",
+      "uf": "AL",
+      "orgao": "DETRAN-AL",
+      "tipo": "editais",
+      "url": "https://www.detran.al.gov.br/infracoes/notificacoes-nao-entregues/",
+      "urlEvidencia": "https://static.detran.al.gov.br/media/infracoes/notificacoes/EDITAL_pdf_nip_site_102100_20261125_933218.pdf",
+      "campos": [
+        "data",
+        "placa",
+        "auto",
+        "codigo_desdobramento",
+        "valor_publicado"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Índice HTTP 200 com 15 links rotulados 2026:8 NIP e7 NAI. PDF NIP 8/2026 baixado:271505 bytes,80 páginas,129646 caracteres. O próprio documento declara 2275 penalidades.",
+      "limites": [
+        "Notificações não entregues; não é extrato integral",
+        "Valor nominal publicado; saldo atual desconhecido",
+        "Nenhuma placa fornecida encontrada na amostra"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "am-detran-editais",
+      "uf": "AM",
+      "orgao": "Detran-AM",
+      "tipo": "editais",
+      "url": "https://www.detran.am.gov.br/acesso-informacao/publicacoes/editais/",
+      "urlEvidencia": "https://www.detran.am.gov.br/wp-content/uploads/2026/01/Edital-de-Notificacao-de-Autuacao-No-001.2026.pdf",
+      "campos": [
+        "placa_ou_renach",
+        "ait",
+        "codigo_infracao",
+        "data_autuacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Nova fonte: índice oficial extenso de autuações/penalidades. GET do edital 001/2026 retornou 338.277 bytes; duas páginas integralmente extraídas, 52 candidatos a placa.",
+      "limites": [
+        "Cabeçalho admite Placa/Renach: o parser deve distinguir identificadores. Amostra de janeiro de 2026; não houve ingestão integral do catálogo nem confirmação de saldo."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "am-manaus-immu-consulta",
+      "uf": "AM",
+      "orgao": "IMMU / Manaus",
+      "tipo": "consulta",
+      "url": "https://portalmobilidade.prodam.am.gov.br/",
+      "urlEvidencia": "https://portalmobilidade.prodam.am.gov.br/consulta-pagamento-multas/",
+      "campos": [
+        "renavam_entrada",
+        "placa_retornada",
+        "renavam_retornado",
+        "orgao_autuador",
+        "ait",
+        "data_hora_infracao",
+        "codigo_infracao",
+        "descricao",
+        "local",
+        "valor_informado",
+        "situacao_publicada"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "consulta_concluida",
+      "evidencia": "Consulta pública no navegador e GET direto da API, sem autenticação ou cookies de acesso. Duas amostras autorizadas retornaram sucesso com 5 e 7 autos, respectivamente. A primeira exibiu paginação de 1 a 5 de 5; ambas retornaram placa, Renavam e órgão 202550. Uma terceira retornou código 0137 e quantidade zero sem identidade, insuficiente para declarar Nada Consta.",
+      "limites": [
+        "Cobertura do IMMU de Manaus, não extrato integral do Amazonas.",
+        "Valor informado pelo portal não foi comprovado como saldo atual nem como valor nominal original.",
+        "Código 0137 sem identificação do veículo não comprova ausência de multas.",
+        "Nenhum pagamento, boleto ou indicação de condutor foi acionado."
+      ],
+      "integrada": true,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "urlApi": "https://portalmobilidade-servicos.prodam.am.gov.br/api/v1/infracoes/consultar",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Consulta real concluída e resposta associada ao veículo; cobertura limitada ao órgão ou acervo descrito."
+    },
+    {
+      "id": "ap-detran-consulta",
+      "uf": "AP",
+      "orgao": "Detran-AP",
+      "tipo": "consulta",
+      "url": "https://sisget.detran.ap.gov.br/site/apps/veiculo/consulta/filtro-consulta-veiculo.jsp",
+      "urlEvidencia": "https://sisget.detran.ap.gov.br/site/apps/veiculo/consulta/filtro-consulta-veiculo.jsp",
+      "campos": [
+        "placa",
+        "renavam"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "formulario_observado",
+      "evidencia": "GET 200 nesta rodada e campos PLACA/RENAVAM observados. Nenhuma assinatura de reCAPTCHA/hCaptcha/Turnstile foi encontrada no HTML inicial examinado.",
+      "limites": [
+        "Nenhuma submissão. Ausência de biblioteca no HTML inicial não prova inexistência de desafio posterior. Já conhecido, acesso inicial revalidado."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "ap-detran-doe",
+      "uf": "AP",
+      "orgao": "Detran-AP / Diário Oficial do Amapá",
+      "tipo": "diario",
+      "url": "https://diofe.portal.ap.gov.br/",
+      "urlEvidencia": "https://diofe.portal.ap.gov.br/portal/edicoes/download/2539#page=132",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Nova fonte: edição 8.418 de 28/05/2025, GET 200, 3.577.784 bytes e 168 páginas. Extraídas páginas 1, 132 e 133; últimas duas contêm listas de autuações do Detran-AP.",
+      "limites": [
+        "Amostra de 2025; não representa atualização de 2026. Só três páginas examinadas. Um diário completo exige localizar seção, órgão e fase antes de indexar."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "ba-cruz-das-almas-smt",
+      "uf": "BA",
+      "orgao": "SMT Cruz das Almas",
+      "tipo": "editais",
+      "url": "https://cruzdasalmas.ba.gov.br/publicacoes-smt",
+      "urlEvidencia": "https://www.cruzdasalmas.ba.gov.br/admin/anexos_smtt/6afaf8abe292b.pdf",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "prazo_defesa"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Página HTTP 200 com 17  âncoras rotuladas2026. Edital de autuação 0011/2026 baixado:1631737 bytes,34 páginas,40802 caracteres; tabela com placa/AIT/prazo.",
+      "limites": [
+        "Âncoras não equivalem a volume integral ingerido",
+        "Nenhuma placa fornecida encontrada na amostra",
+        "Autuação municipal; sem saldo atual"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "ba-sit-consulta",
+      "uf": "BA",
+      "orgao": "SEINFRA/SIT-BA",
+      "tipo": "consulta",
+      "url": "http://smt.derba.ba.gov.br:8180/smt/home.action",
+      "urlEvidencia": "https://www.ba.gov.br/infraestrutura/iniciativa/condutor-online",
+      "campos": [
+        "placa",
+        "renavam"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "consulta_concluida",
+      "evidencia": "Validação anterior de 07/12/2026: cinco placas BA do usuário retornaram Nada Consta identificado, limitado à SIT. Sessão anônima e token CSRF, sem login/CAPTCHA.",
+      "limites": [
+        "Positivo real não validado; adaptador aceita apenas formato negativo conhecido",
+        "Rodovias da SIT, sem cobertura estadual integral",
+        "Endpoint oficial usa HTTP"
+      ],
+      "integrada": true,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Consulta identificada por placa concluída apenas com Nada Consta; resultado positivo com autos ainda não validado."
+    },
+    {
+      "id": "ba-sit-editais",
+      "uf": "BA",
+      "orgao": "SEINFRA/SIT-BA",
+      "tipo": "editais",
+      "url": "http://sit.infraestrutura.ba.gov.br/multasdo/listapublicacoes.asp",
+      "urlEvidencia": "http://sit.infraestrutura.ba.gov.br/multasdo/listamultas_do.asp?tb=d27nai&tn=NAI",
+      "campos": [
+        "tipo_NAI_NIP",
+        "data_publicacao",
+        "link_lista"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "indice_observado",
+      "evidencia": "Aprofundamento anterior de 07/12/2026:52 URLs únicas,2017–2026, última publicação 18/11/2026. GET da lista d27nai excedeu20MiB e foi interrompido.",
+      "limites": [
+        "Dados da lista não extraídos",
+        "O índice anuncia pesquisa nominal, que não foi submetida",
+        "Ingestão e associação por placa ainda não validadas"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "br-dnit-editais",
+      "uf": "BR",
+      "orgao": "DNIT",
+      "tipo": "editais",
+      "url": "https://servicos.dnit.gov.br/services-sior/portal-multas/editais-notificacao?ano=2026",
+      "urlEvidencia": "https://servicos.dnit.gov.br/multas/informacoes/editais-publicacao-notificacao?ano=2026",
+      "campos": [
+        "placa",
+        "uf",
+        "ait",
+        "data_infracao",
+        "codigo",
+        "fase"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Catálogo público JSON com 184 documentos de 2026. PDF autuação 156/2026: 256 páginas extraídas; dívida 025/2026: 1.254 páginas, três examinadas. GET de PDF funciona onde HEAD retorna 404.",
+      "limites": [
+        "Acervo de notificações publicadas, não extrato atual. Fases do mesmo AIT não são multas distintas. Uma amostra foi comparada às 100 placas, sem ocorrências; não significa ausência no órgão."
+      ],
+      "descobertaPorPlaca": true,
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "br-prf-autuacoes",
+      "uf": "BR",
+      "orgao": "PRF — notificações de autuação",
+      "tipo": "editais",
+      "url": "https://www.gov.br/prf/pt-br/assuntos/notificacao-por-edital/notificacao-edital-na",
+      "urlEvidencia": "https://www.gov.br/prf/pt-br/assuntos/notificacao-por-edital/arquivos/NA_5272026PGsite.pdf/@@display-file/file",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo",
+        "situacao_na_publicacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "PDFs NA 526 e 527/2026 extraídos integralmente; o 527 informa registros pagos. Última publicação observada no catálogo: 18/02/2026.",
+      "limites": [
+        "Descoberta documental por placa; não confirma saldo atual. Atualidade deve ser medida separadamente por fase."
+      ],
+      "descobertaPorPlaca": true,
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "br-prf-cpag",
+      "uf": "BR",
+      "orgao": "PRF — CPAG",
+      "tipo": "consulta",
+      "url": "https://cpag.prf.gov.br/",
+      "urlEvidencia": "https://www.gov.br/pt-br/servicos/consultar-e-pagar-multas-de-transito-da-prf",
+      "campos": [
+        "placa",
+        "renavam"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "bloqueado",
+      "evidencia": "Carta oficial descreve consulta por placa/Renavam sem Gov.br. HTTP e navegador expiraram neste ambiente, inclusive tentativa com resolução IPv4.",
+      "limites": [
+        "Não houve consulta concluída. Timeout local não demonstra indisponibilidade nacional nem permite inferir ausência de CAPTCHA."
+      ],
+      "descobertaPorPlaca": null,
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "br-prf-penalidades",
+      "uf": "BR",
+      "orgao": "PRF — notificações de penalidade",
+      "tipo": "editais",
+      "url": "https://www.gov.br/prf/pt-br/assuntos/notificacao-por-edital/notificacao-de-penalidade-np",
+      "urlEvidencia": "https://www.gov.br/prf/pt-br/assuntos/notificacao-por-edital/notificacao-de-penalidade-np/np_6532026-pgsite.pdf/@@display-file/file",
+      "campos": [
+        "placa",
+        "ait",
+        "valor_nominal",
+        "prazo_publicado",
+        "situacao_na_publicacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "PDFs NP 652 e 653/2026 extraídos integralmente; o 653 informa penalidades pagas. Última publicação observada no catálogo: 13/10/2026.",
+      "limites": [
+        "Valor nominal e prazo no edital não confirmam débito atual. Correlacionar órgão/AIT com outras fases sem duplicar."
+      ],
+      "descobertaPorPlaca": true,
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "br-radar-cidadao",
+      "uf": "BR",
+      "orgao": "Radar/Serpro — órgãos participantes",
+      "tipo": "consulta",
+      "url": "https://radar.serpro.gov.br/main.html#/cidadao",
+      "urlEvidencia": "https://centraldeajuda.serpro.gov.br/radar/faqs/faqcidadaos/",
+      "campos": [
+        "placa",
+        "renavam"
+      ],
+      "acesso": "captcha",
+      "validacao": "formulario_observado",
+      "evidencia": "Campos placa/Renavam e hCaptcha ativo confirmados no navegador. Consulta cidadã descrita sem login pela FAQ.",
+      "limites": [
+        "Consulta manual gratuita candidata; automação sem desafio não demonstrada. Não contratar solver. Não foi comprovada cobertura de todos os órgãos nacionais."
+      ],
+      "descobertaPorPlaca": null,
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "ce-detran-consulta",
+      "uf": "CE",
+      "orgao": "DETRAN-CE",
+      "tipo": "consulta",
+      "url": "https://sistemas.detran.ce.gov.br/central/",
+      "urlEvidencia": "https://www.ce.gov.br/detran/",
+      "campos": [
+        "placa",
+        "renavam"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "consulta_concluida",
+      "evidencia": "Evidência reutilizada da auditoria local de 07/12/2026 documentada em docs/cobertura-nacional.md: coletor integrado retornou10 autos reais na amostra inicial. Não foi repetido nesta rodada.",
+      "limites": [
+        "Não comprova cobertura integral de todos os órgãos",
+        "O acervo municipal alternativo de Fortaleza encaminha a consulta veicular ao Radar",
+        "Não é descoberta nova desta pesquisa"
+      ],
+      "integrada": true,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Consulta real concluída e resposta associada ao veículo; cobertura limitada ao órgão ou acervo descrito."
+    },
+    {
+      "id": "df-der-indice-editais",
+      "uf": "DF",
+      "orgao": "DER-DF",
+      "tipo": "editais",
+      "url": "https://www.der.df.gov.br/w/notificacao-por-edital",
+      "urlEvidencia": "https://www.der.df.gov.br/notificacao-de-autuacao",
+      "campos": [],
+      "acesso": "inconclusivo",
+      "validacao": "indice_observado",
+      "evidencia": "Índice oficial de 24/07/2026 oferece autuação e penalidade antes/depois de 2017. Links foram seguidos por web e GET; páginas renderizaram sem formulário ou arquivo de notificação utilizável.",
+      "limites": [
+        "Não conta como coletor documental operacional. A alternativa comprovada para DF nesta rodada é o documento específico JARI/SINJ, registrado separadamente."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "df-der-jari-sinj",
+      "uf": "DF",
+      "orgao": "DER-DF / JARI, DODF-SINJ",
+      "tipo": "diario",
+      "url": "https://www.sinj.df.gov.br/sinj/BaixarArquivoDiario.aspx?id_file=161414ea-c303-3e2f-b031-bba9679235be",
+      "urlEvidencia": "https://www.sinj.df.gov.br/sinj/BaixarArquivoDiario.aspx?id_file=161414ea-c303-3e2f-b031-bba9679235be#page=13",
+      "campos": [
+        "placa",
+        "ait",
+        "processo_sei",
+        "decisao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Nova fonte concreta além do DODF genérico: edição 108 de 16/06/2026, GET 200, 1.182.878 bytes e 100 páginas. Páginas 13–14 extraídas com listas JARI, placa, AIT e decisões.",
+      "limites": [
+        "Recursos julgados pelo DER; ausência não cobre os demais autos e decisão não é saldo. Somente três páginas, incluindo capa, examinadas."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "es-detran-editais",
+      "uf": "ES",
+      "orgao": "Detran-ES",
+      "tipo": "editais",
+      "url": "https://detran.es.gov.br/GrupodeArquivos/editais-de-notificacao-de-multa",
+      "urlEvidencia": "https://detran.es.gov.br/media/Transparencia/Editais%20e%20Contratos/Editais%20de%20Notificacao/Edital.108100.Penalidade.33.2026.pdf?v=1767791425000",
+      "campos": [
+        "placa",
+        "orgao_autuador",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "valor_nominal"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Índice e PDF por GET 200; documento com 2 páginas. Edital 000033/2026, página 1: associação de placa, órgão 108100, AIT, data de infração, código e valor publicado.",
+      "limites": [
+        "Fonte distinta do DER-ES já integrado. Publicação por edital não equivale a extrato estadual completo; sem confirmação de RENAVAM, quitação ou saldo atual."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "85b97aa159dc5989001855dcb4f351fa93758c537cd15caca43ae1f44a3b264a",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "es-serra-editais",
+      "uf": "ES",
+      "orgao": "Prefeitura da Serra — SEDES",
+      "tipo": "editais",
+      "url": "https://www.serra.es.gov.br/pagina/edital-de-notificacao-de-penalidade",
+      "urlEvidencia": "https://www.serra.es.gov.br/arquivo/1794960036312-outubro-2026.pdf",
+      "campos": [
+        "placa",
+        "orgao_autuador",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "valor_nominal"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200; PDF de 135 páginas. Página 1, edital 001713/2026: associação de placa, órgão 256990, AIT, data de infração, código e valor publicado. Índice observado com meses de 2026 e histórico de anos anteriores.",
+      "limites": [
+        "Cobertura das notificações publicadas, municipal. Valor publicado não comprova saldo ou pagamento atual. Não há RENAVAM na tabela. Catálogo completo não foi coletado."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "ef9c4f2c19d225b6ff4993a14297123576a2ffc10bb56589cad22abcd5b0b8cc",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "go-goiania-consulta-editais",
+      "uf": "GO",
+      "orgao": "SET / Goiânia",
+      "tipo": "consulta",
+      "url": "https://www.goiania.go.gov.br/sing_servicos/consulta-edital-de-notificacao/",
+      "urlEvidencia": "https://www10.goiania.go.gov.br/EditalDeNotificacoes/ConsultaNotificacao.aspx",
+      "campos": [
+        "ano_publicacao",
+        "placa_ou_ait",
+        "fase",
+        "data_infracao",
+        "codigo_infracao",
+        "valor_nominal",
+        "data_publicacao"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "formulario_observado",
+      "evidencia": "Nova fonte: carta municipal vincula consulta por ano e placa. Leitura web exibiu formulário e cabeçalhos de resultados; GET direto local terminou em timeout. DOM de 22/09/2026 confirma existência de editais, mas contém apenas extratos com remissão ao serviço.",
+      "limites": [
+        "Mensagem Nenhum Edital encontrado na página inicial não é resultado de consulta. Nenhuma placa enviada; acesso direto e positivo pendentes. Não transformar os extratos do DOM em lista inexistente de AITs."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "go-goinfra-editais",
+      "uf": "GO",
+      "orgao": "Goinfra",
+      "tipo": "editais",
+      "url": "https://multas.goinfra.go.gov.br/",
+      "urlEvidencia": "https://multas.goinfra.go.gov.br/arquivos/edital_detran/AUTUACAO_1686826387.pdf#page=36",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "prazo_notificacao",
+        "publicacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "consulta_concluida",
+      "evidencia": "Integração já existente: consulta de uma placa da amostra e edital 174/2023 confirmaram o mesmo AIT na página 36. Outra amostra retornou ausência explícita. Evidência reaproveitada da auditoria de 07/12/2026.",
+      "limites": [
+        "Somente histórico publicado, com filtro por publicação. Não informa saldo atual nem cobertura integral. Não é descoberta nova."
+      ],
+      "integrada": true,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Consulta real concluída e resposta associada ao veículo; cobertura limitada ao órgão ou acervo descrito."
+    },
+    {
+      "id": "ma-detran-editais",
+      "uf": "MA",
+      "orgao": "DETRAN-MA",
+      "tipo": "editais",
+      "url": "https://www.detran.ma.gov.br/inicio/paginas/Pagina.xhtml?id=23643",
+      "urlEvidencia": "https://sgp5.detran.ma.gov.br/uploads/docs/notificacao/5my8curk13iz4zee7tuuuh4fw61dxk.pdf",
+      "campos": [
+        "placa_uf",
+        "auto",
+        "data_infracao",
+        "codigo_infracao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Índice institucional HTTP 200 possui 8 PDFs e descreve2025. Fonte oficial de 2026 localizada separadamente: suplemento DOE 30/01/2026, começando com edital 000001/2026, baixado499041 bytes/19 páginas/114495 caracteres.",
+      "limites": [
+        "Índice atual completo de 2026 não confirmado",
+        "Oito links de 2025 não contam como catálogo 2026",
+        "Nenhuma placa fornecida encontrada no PDF 2026",
+        "Histórico de autuações, sem saldo"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "mg-joao-monlevade-publicacoes",
+      "uf": "MG",
+      "orgao": "Prefeitura de João Monlevade",
+      "tipo": "editais",
+      "url": "https://pmjm.mg.gov.br/publicacoesoficiais/1d0a3dedf7fc5d5eafcb628d119ee571.pdf",
+      "urlEvidencia": "https://pmjm.mg.gov.br/publicacoesoficiais/1d0a3dedf7fc5d5eafcb628d119ee571.pdf",
+      "campos": [
+        "placa_indexada",
+        "ait_indexado",
+        "data_infracao_indexada",
+        "codigo_infracao_indexado"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "bloqueado",
+      "evidencia": "Busca pública indexou placa, AIT, data da infração e código em um PDF oficial. GET direto devolveu HTTP 403 e corpo Acesso Negado; o PDF não foi obtido.",
+      "limites": [
+        "Não contar como documento extraído nem fonte automatizável validada. Campos são somente os apresentados pela indexação pública. Nenhuma tentativa de contornar o bloqueio."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "d5b2097ad65e13e91b248a1af12bee1b4bc6a0e723170fab4388268f8fb5ee1a",
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "mg-para-de-minas-diario",
+      "uf": "MG",
+      "orgao": "Prefeitura de Pará de Minas",
+      "tipo": "diario",
+      "url": "https://diario.parademinas.mg.gov.br/20255",
+      "urlEvidencia": "https://diario.parademinas.mg.gov.br/20255",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "vencimento_notificacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200; tabela HTML extraída com 11 linhas no edital 33/2026, edição 1131 de 18/09/2026. Foram observados placa, AIT, data da infração, código e prazo da notificação.",
+      "limites": [
+        "Somente o edital amostrado foi validado. Campo VENCIMENTO refere-se ao prazo da notificação; não demonstra dívida nem data de quitação. Cobertura municipal."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "7d40977b353ad83c771dc4174075b6712cae4131eda470553ebc6266439c13eb",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "mg-sao-sebastiao-paraiso-diario",
+      "uf": "MG",
+      "orgao": "Prefeitura de São Sebastião do Paraíso — GTT",
+      "tipo": "diario",
+      "url": "https://www.ssparaiso.mg.gov.br/storage/jornal/files/2026/02/jornal-oficial-edicao-511-1-marco-pdf.pdf",
+      "urlEvidencia": "https://www.ssparaiso.mg.gov.br/storage/jornal/files/2026/02/jornal-oficial-edicao-511-1-marco-pdf.pdf#page=1",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "numero_edital",
+        "fase"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200; 28 páginas extraídas da edição 511, de 01/03/2026. Página 1, edital de autuação 1/2026: placa, AIT, data e código da infração associados na tabela. O jornal também contém outras fases administrativas.",
+      "limites": [
+        "Distinguir os blocos de autuação, penalidade e decisão para não contar fases repetidas como multas distintas. Amostra documental municipal, sem saldo atual."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "f4042ba2b9c7247c4704d3d0915b3cb0142b47f827e9cc66b248c186ef1efed7",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "ms-campogrande-jari",
+      "uf": "MS",
+      "orgao": "Agetran / Campo Grande",
+      "tipo": "editais",
+      "url": "https://www.campogrande.ms.gov.br/agetran/",
+      "urlEvidencia": "https://cdn.campogrande.ms.gov.br/portal/prod/uploads/sites/18/2026/09/Documentos-Finais-464a-Sessao-Ordinaria-19.08.2026.pdf",
+      "campos": [
+        "placa",
+        "ait",
+        "decisao"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "apenas_localizada",
+      "evidencia": "Documento oficial da sessão JARI 464 de 19/08/2026 já localizado na auditoria anterior. GET nesta rodada começou a transferir o PDF, mas excedeu o teto local de 10.000.000 bytes antes da extração.",
+      "limites": [
+        "Limite de tamanho da prova local, não autenticação nem indisponibilidade do portal. Nenhuma extração nova nesta rodada; não promover a operacional. Decisão não prova dívida."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "ms-detran-doe",
+      "uf": "MS",
+      "orgao": "Detran-MS / Diário Oficial de Mato Grosso do Sul",
+      "tipo": "diario",
+      "url": "https://www.diariooficial.ms.gov.br/",
+      "urlEvidencia": "https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/11/27/DO12341_27_11_2026_SUP_1.pdf#page=59",
+      "campos": [
+        "placa",
+        "ait",
+        "codigo_infracao",
+        "data_infracao",
+        "prazo_notificacao",
+        "valor_nominal"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Nova fonte: suplemento DOE 12.341 de 27/11/2026, GET 200, 917.795 bytes e 146 páginas. Extraídas capa e páginas 59–60 com placa, número do auto, código, datas e valor.",
+      "limites": [
+        "Cabeçalhos de fases diferentes podem aparecer na mesma página. Valor publicado não confirma saldo atual. Três páginas examinadas; não houve varredura completa do suplemento."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "mt-detran-iomat",
+      "uf": "MT",
+      "orgao": "Detran-MT / IOMAT",
+      "tipo": "diario",
+      "url": "https://www.iomat.mt.gov.br/",
+      "urlEvidencia": "https://www.iomat.mt.gov.br/portal/edicoes/download/19063#page=151",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "data_postagem",
+        "codigo_infracao",
+        "prazo_defesa",
+        "valor_nominal"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "bloqueado",
+      "evidencia": "Busca encontrou tabela concreta Detran-MT no DOE 29.223 de 30/04/2026, página 151. GET direto retornou 403; leitura web integral também falhou. Novas edições indexadas, inclusive 01/12/2026, corroboram continuidade da publicação, sem validar o download local.",
+      "limites": [
+        "Campos observados em conteúdo indexado. Sem PDF baixado nesta fonte, não contar como ingestão operacional nem contornar bloqueio. Alternativa SINFRA confirmada separadamente."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "mt-sinfra-jari-editais",
+      "uf": "MT",
+      "orgao": "SINFRA-MT / JARI",
+      "tipo": "editais",
+      "url": "https://www.cge.mt.gov.br/pt/web/sinfra/servicos?c=18505599&e=32518329",
+      "urlEvidencia": "https://www5.sefaz.mt.gov.br/documents/d/sinfra/publicacao_resultado_outubro-4_jari-1_sinfra_doe_29367_30-11-2026_fl-20-a-22",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "resultado"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Descoberta nova que amplia a auditoria anterior: resultado JARI de outubro, publicado em 30/11/2026, contém PLACA + AUTO + data + código + resultado. GET 200, 277.000 bytes, três páginas integralmente extraídas, 220 candidatos a placa.",
+      "limites": [
+        "É resultado de recurso, com DEFERIDO/INDEFERIDO/CANCELADO, não extrato atual. O layout de defesa prévia anteriormente examinado não tinha placa; esta descoberta vale para este outro documento/layout. Publica nomes que não precisam ser indexados na API de multas."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "pa-belem-dom-tcmpa",
+      "uf": "PA",
+      "orgao": "SeMOB / Belém; exemplar do DOM hospedado no TCM-PA",
+      "tipo": "diario",
+      "url": "https://www.tcmpa.tc.br/mural-de-licitacoes/licitacoes/arquivo-s3/gZkBnLyIjM0ETMfRjM5AjMx8FNy0SOw0CNw8VbvR2LxUDN4QDM08iMzYDNx8CNx8CNyAjM/0ITL5ATL0AzXN9ER",
+      "urlEvidencia": "https://www.tcmpa.tc.br/mural-de-licitacoes/licitacoes/arquivo-s3/gZkBnLyIjM0ETMfRjM5AjMx8FNy0SOw0CNw8VbvR2LxUDN4QDM08iMzYDNx8CNx8CNyAjM/0ITL5ATL0AzXN9ER#page=59",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "hora_infracao",
+        "local",
+        "codigo_infracao",
+        "descricao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Nova evidência concreta: DOM Belém de 04/09/2024, GET 200 em hospedagem oficial do TCM-PA, 2.446.161 bytes e 65 páginas. Páginas 59–60 extraídas com placa, Auto e detalhes das infrações.",
+      "limites": [
+        "Exemplar histórico de 2024, não catálogo atual municipal. Descoberta incremental de todos os DOMs permanece pendente. Links antigos semob.belem.pa.gov.br falharam em DNS; não reutilizar domínio legado sem revalidar."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "pb-itaporanga-sittrans",
+      "uf": "PB",
+      "orgao": "SITTRANS Itaporanga",
+      "tipo": "editais",
+      "url": "https://itaporanga.pb.gov.br/cidadao/editais_de_notificacao",
+      "urlEvidencia": "http://sittrans.itaporanga.pb.gov.br/images/arquivos/documentos/1796049118.pdf",
+      "campos": [
+        "placa_uf",
+        "auto",
+        "data_infracao",
+        "enquadramento",
+        "codigo"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Catálogo municipal anuncia 628 arquivos. Página SITTRANS mostra editais recentes30/11/2026. Autuação061/2026 baixada288324 bytes/3 páginas/10692 caracteres.",
+      "limites": [
+        "628 é contagem anunciada pelo catálogo, não arquivos baixados",
+        "Nenhuma placa fornecida encontrada",
+        "Consulta /cm só observada como encaminhamento; não confundir com busca concluída",
+        "Publicação histórica municipal"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "pe-amc-caruaru",
+      "uf": "PE",
+      "orgao": "AMC Caruaru",
+      "tipo": "editais",
+      "url": "https://amc.caruaru.pe.gov.br/site/notificacaoinf.php",
+      "urlEvidencia": "https://amc.caruaru.pe.gov.br/site/notificacoes/Edital%20de%20Notifica%C3%A7%C3%A3o%20de%20Autua%C3%A7%C3%A3o%20N%C2%BA%200011-2026.pdf",
+      "campos": [
+        "placa",
+        "auto",
+        "cometimento",
+        "codigo_infracao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Índice HTTP 200:42 links PDF,11 rotulados 2026 e anos2024/2025. Autuação0011/2026 baixada1456783 bytes/24 páginas/71021 caracteres.",
+      "limites": [
+        "Um PDF amostrado; histórico completo não ingerido",
+        "Nenhuma placa fornecida encontrada",
+        "Autuação municipal sem confirmação de pagamento"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "pe-cttu-recife",
+      "uf": "PE",
+      "orgao": "CTTU Recife",
+      "tipo": "editais",
+      "url": "https://cttu.recife.pe.gov.br/2026-0",
+      "urlEvidencia": "https://cttu.recife.pe.gov.br/sites/default/files/2026-12/Edital%20de%20Autua%C3%A7%C3%A3o%20n%C2%B0293-2026.pdf",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_desdobramento",
+        "prazo_notificacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Aprofundamento anterior de 07/12/2026:164  âncoras PDF reduzem a156 URLs únicas em 2026. Amostra293/2026:5 páginas,202 registros candidatos,699132 bytes.",
+      "limites": [
+        "Data da pasta de upload diverge da data no índice",
+        "Não é saldo atual",
+        "Nenhuma placa da amostra no documento selecionado"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "pe-der-editais",
+      "uf": "PE",
+      "orgao": "DER-PE",
+      "tipo": "editais",
+      "url": "https://www.der.pe.gov.br/transito-menu/notificacao-de-autuacao/1472-2026",
+      "urlEvidencia": "https://www.der.pe.gov.br/images/transito/notificacao_de_autuacao/2026/191_-_Edital_Notifica%C3%A7%C3%B5es_-_DER_-_PE_19.11.2026.pdf",
+      "campos": [
+        "placa_uf",
+        "data_infracao",
+        "ait",
+        "codigo_desdobramento",
+        "valor_publicado_apenas_penalidade"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Auditoria de 07/12/2026: 13 PDFs de autuação e 12 de penalidade em 2026; dois extraídos. Duas placas da amostra foram encontradas na página 175 da autuação 191 e na página 51 da penalidade 142. As placas eram de outras UFs, confirmando que UF do veículo não restringe órgão autuador.",
+      "limites": [
+        "Documentos não confirmam saldo atual",
+        "Numeração do link e nome do arquivo podem divergir",
+        "Dois PDFs não representam acervo completo"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "pi-setrans-doe",
+      "uf": "PI",
+      "orgao": "SETRANS-PI",
+      "tipo": "diario",
+      "url": "https://www.diario.pi.gov.br/doe/files/diarios/anexo/783dfaa1-98bc-4407-8e27-bbaf2a181cc6/DOEPI_12_2026.pdf",
+      "urlEvidencia": "https://www.diario.pi.gov.br/doe/files/diarios/anexo/783dfaa1-98bc-4407-8e27-bbaf2a181cc6/DOEPI_12_2026.pdf#page=132",
+      "campos": [
+        "numero_ait",
+        "data_geracao",
+        "proxima_data_geracao",
+        "municipio_uf"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "DOE 12/2026 baixado1491215 bytes,204 páginas; extraído apenas recorte130–135. Páginas132–133 contêm notificações SETRANS de autuação e penalidade com AIT/município, sem coluna placa.",
+      "limites": [
+        "Serve para investigar AIT conhecido; NÃO descobre veículo por placa",
+        "Não é catálogo completo de trânsito",
+        "Datas de geração não são necessariamente datas das infrações",
+        "Sem saldo atual"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": false,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Amostra contém AIT e município, sem coluna de placa."
+    },
+    {
+      "id": "pi-strans-teresina",
+      "uf": "PI",
+      "orgao": "STRANS Teresina",
+      "tipo": "editais",
+      "url": "https://antigo-strans.pmt.pi.gov.br/notificacao-por-edital-2026/",
+      "urlEvidencia": "https://antigo-strans.pmt.pi.gov.br/notificacao-por-edital-2026/",
+      "campos": [
+        "numero_edital",
+        "fase_autuacao_penalidade"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "apenas_localizada",
+      "evidencia": "Resultado oficial indexado apresenta2026 e arquivos STRANS_EDITAL_NA_1_2026/NP_2_2026 e posteriores. GET do índice expirou em 21,086s; entrada strans.teresina.pi.gov.br também expirou.",
+      "limites": [
+        "Nenhum documento baixado dessa fonte",
+        "Não declarar acesso automático nem descoberta por placa concluída",
+        "Timeout local não prova indisponibilidade nacional"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "pr-der-editais",
+      "uf": "PR",
+      "orgao": "DER-PR",
+      "tipo": "editais",
+      "url": "https://www.der.pr.gov.br/webservices/der/notificacoes",
+      "urlEvidencia": "https://www.der.pr.gov.br/webservices/der/notificacoes",
+      "campos": [
+        "placa_entrada",
+        "data_edital",
+        "tipo_notificacao",
+        "numero_diario"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "indice_observado",
+      "evidencia": "Índice oficial aberto pela ferramenta web, com entrada de placa e publicações até 03/12/2026. Há links Edital completo para documentador.pr.gov.br e Diário Oficial para documentos.dioe.pr.gov.br.",
+      "limites": [
+        "GET direto nesta sessão encerrou a conexão; cliques de download pela ferramenta web falharam. PDF não extraído, consulta de placa não submetida, acesso automatizado ainda inconclusivo. Não chamar de coletor operacional."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "pr-londrina-cmtu-diario",
+      "uf": "PR",
+      "orgao": "Prefeitura de Londrina — CMTU",
+      "tipo": "diario",
+      "url": "https://portal.londrina.pr.gov.br/images/stories/jornalOficial/Jornal-5791-Assinado.pdf",
+      "urlEvidencia": "https://portal.londrina.pr.gov.br/images/stories/jornalOficial/Jornal-5791-Assinado.pdf#page=10",
+      "campos": [
+        "placa",
+        "ait_com_prefixo_orgao",
+        "data_infracao",
+        "codigo_infracao",
+        "prazo_defesa"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200 após uma primeira tentativa com timeout; 39 páginas extraídas. Jornal 5791 de 09/06/2026, página 10: placa, auto com prefixo do órgão, data da infração e código. Texto informa prazo de defesa até 16/07/2026.",
+      "limites": [
+        "Coluna do auto contém prefixos diferentes, inclusive 276670 e 116100: não atribuir cegamente todo registro à CMTU nem retirar prefixo sem regra validada. Publicação municipal não é saldo estadual."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "45b784d65186fd3fab85776ff502ad672796d9bf6d42fbf8c09d4c3832a48871",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "rj-der-editais",
+      "uf": "RJ",
+      "orgao": "Fundação DER-RJ",
+      "tipo": "editais",
+      "url": "https://sgitp.der.rj.gov.br/editais",
+      "urlEvidencia": "https://sgitp.der.rj.gov.br/editais",
+      "campos": [],
+      "acesso": "inconclusivo",
+      "validacao": "bloqueado",
+      "evidencia": "Página oficial localizada na busca como publicação de notificações de autuação; GET HTTPS falhou por certificado expirado. Tentativa HTTP ordinária expirou por timeout. Evidência local: gratuitas-der-rj-indice.json.",
+      "limites": [
+        "Sem índice completo, PDF ou placa extraídos. Não desabilitada a validação TLS. Tratar como candidato aguardando restabelecimento, não coletor operacional."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "rj-rio-consulta-legada",
+      "uf": "RJ",
+      "orgao": "Prefeitura do Rio de Janeiro — SMTR",
+      "tipo": "consulta",
+      "url": "https://www0.rio.rj.gov.br/multas/",
+      "urlEvidencia": "http://www2.rio.rj.gov.br/multas/",
+      "campos": [
+        "placa_entrada",
+        "filtro_entrada",
+        "data_inicial_entrada",
+        "data_final_entrada",
+        "captcha_entrada"
+      ],
+      "acesso": "captcha",
+      "validacao": "formulario_observado",
+      "evidencia": "Entrada oficial redireciona por HTML ao portal legado. GET 200 no destino; formulário com placa, filtro, período e imagem include/captcha.asp. A própria página limita o sistema a infrações municipais até abril/2023 e encaminha maio/2023 em diante ao Radar/Serpro.",
+      "limites": [
+        "Consulta não enviada e CAPTCHA não resolvido. Não é alternativa automática para multas recentes. Foto eletrônica exige código de acesso da notificação. O destino legado usa HTTP."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "475f352033c14613a461541f847925c54bf85dc7c72d82fa424e5c12c9e6d806",
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "rj-rio-diario-smtr",
+      "uf": "RJ",
+      "orgao": "Prefeitura do Rio de Janeiro — SMTR",
+      "tipo": "diario",
+      "url": "https://doweb.rio.rj.gov.br/portal/edicoes/download/14712",
+      "urlEvidencia": "https://doweb.rio.rj.gov.br/portal/edicoes/download/14712#page=2",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "vencimento_notificacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200; suplemento do D.O.Rio de 04/03/2026, 139 páginas extraídas. Página 2, edital de autuação 28/2026: associação de placa, AIT, data, código e prazo da notificação. Download e extração confirmados nesta pesquisa.",
+      "limites": [
+        "Cobertura de publicações municipais da SMTR, sem garantir extrato estadual ou débitos atuais. Separar autuação de penalidade. Extração original separa algumas colunas; leitura por posição ou texto ordenado é necessária para associar datas corretamente."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "fc7f2cbed76a30c00fbc37e667f42177fb4deb0eb470f62eb5f98565a7170b81",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "rn-caico-semutran",
+      "uf": "RN",
+      "orgao": "SEMUTRAN Caicó",
+      "tipo": "editais",
+      "url": "https://www.caico.rn.gov.br/secretaria.php?sec=155",
+      "urlEvidencia": "https://www.caico.rn.gov.br/arquivos/6366/EDITAL_DE_NOTIFICACAO_DE_AUTUACAO_61_2026_0000001.pdf",
+      "campos": [
+        "placa",
+        "auto",
+        "data_hora_infracao",
+        "codigo",
+        "desdobramento"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Índice lista autuação 61/2026 e penalidade 62/2026 em 16/11/2026. Página de detalhe6366 aponta PDF autuação 61:738396 bytes,7 páginas,17445 caracteres; anexo tabular.",
+      "limites": [
+        "Nenhuma placa fornecida encontrada",
+        "Uma autuação amostrada; penalidade ainda não extraída",
+        "Cobertura municipal e histórica"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "rn-mossoro-editais",
+      "uf": "RN",
+      "orgao": "SESDEM Mossoró",
+      "tipo": "editais",
+      "url": "https://edital.getranmossoro.com.br/",
+      "urlEvidencia": "https://dom.mossoro.rn.gov.br/dom/ato/34246",
+      "campos": [
+        "placa",
+        "auto",
+        "data_infracao",
+        "codigo_desdobramento",
+        "prazo_notificacao"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "bloqueado",
+      "evidencia": "DOM oficial contém edital 182/2026 e encaminha expressamente o anexo de autos ao portal GetranMossoro. GET desse portal terminou em ENOTFOUND para editaltransito.mossoro.rn.gov.br.",
+      "limites": [
+        "DOM observado é extrato, não relação de veículos",
+        "Anexo não baixado",
+        "Falha DNS não prova indisponibilidade nacional"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "rn-natal-sttu-dom",
+      "uf": "RN",
+      "orgao": "STTU Natal",
+      "tipo": "diario",
+      "url": "https://natal.rn.gov.br/dom",
+      "urlEvidencia": "https://www2.natal.rn.gov.br/_anexos/publicacao/dom/dom_20261114_especial_cd6eea171505e049285b86173159b16c.pdf",
+      "campos": [
+        "placa",
+        "ait",
+        "data_hora",
+        "codigo_desdobramento",
+        "valor_nominal"
+      ],
+      "acesso": "inconclusivo",
+      "validacao": "bloqueado",
+      "evidencia": "Evidência anterior07/12/2026: leitor web encontrou edital de penalidade na edição especial14/11/2026. GET direto do índice/busca retornou403; PDF www2 expirou em 21,16s.",
+      "limites": [
+        "Conteúdo documental localizado, mas ingestão direta não validada",
+        "Não tratar erro de acesso como ausência de multas",
+        "Valor publicado não é saldo atual"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "ro-portovelho-semtran-arom",
+      "uf": "RO",
+      "orgao": "SEMTRAN / Porto Velho, Diário dos Municípios AROM",
+      "tipo": "diario",
+      "url": "https://semtran.portovelho.ro.gov.br/artigo/19489",
+      "urlEvidencia": "https://www-storage.voxtecnologia.com.br/?f=269&i=publicado_116201_2026-11-25_748963ab2e5703645d944e6de15c3557.pdf&m=sigpub.publicacao#page=95",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Nova fonte: edição AROM 4368 de 26/11/2026, GET 200, 3.557.394 bytes e 408 páginas. Páginas 94–95 incluem edital SEMTRAN e tabela de infrações; 19 candidatos a placa na página 95. Uso da AROM também é referenciado no portal oficial municipal.",
+      "limites": [
+        "Somente páginas 1, 94 e 95 extraídas. Hospedagem de documentos pelo fornecedor do diário; não é API de saldo atual. Índice incremental e demais edições pendentes."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "rr-boavista-jari",
+      "uf": "RR",
+      "orgao": "SEMOB / JARI de Boa Vista",
+      "tipo": "diario",
+      "url": "https://publicacoes.boavista.rr.gov.br/ler/diario/6602",
+      "urlEvidencia": "https://publicacoes.boavista.rr.gov.br/storage/10349/910daee6c0f2166dc826a83fbe511cb6.pdf#page=12",
+      "campos": [
+        "placa",
+        "ait",
+        "processo",
+        "decisao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Validação nova além do índice anterior: navegador carregou preview JSON público e PDF; GET direto do arquivo retornou 2.993.438 bytes, 15 páginas. Página 12 do DOM 6602 de 26/05/2026 contém decisões JARI com placa/AIT.",
+      "limites": [
+        "GET da URL /ler/ devolve HTML, não PDF; seguir o link real carregado pela UI. Decisão de recurso não comprova pagamento nem inclui todos os autos."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "rr-detran-doe",
+      "uf": "RR",
+      "orgao": "Detran-RR / Diário Oficial estadual",
+      "tipo": "diario",
+      "url": "https://api.transparencia.rr.gov.br/storage/legislacoes/5c3762f4-8d4e-467c-87f2-bcfec25465ef.pdf",
+      "urlEvidencia": "https://api.transparencia.rr.gov.br/storage/legislacoes/5c3762f4-8d4e-467c-87f2-bcfec25465ef.pdf#page=74",
+      "campos": [
+        "placa",
+        "ait",
+        "processo",
+        "fase_notificacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Nova fonte: DOE 5290 de 19/11/2026. GET 200, 4.662.455 bytes e 109 páginas; páginas 73–74 extraídas com edital de infrações autossuspensivas, anexos e identificadores.",
+      "limites": [
+        "Recorte de infrações autossuspensivas, não todas as multas. O documento também publica nomes; o índice de multas deve selecionar apenas os campos necessários. Saldo atual não demonstrado."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "rs-detran-autuacao",
+      "uf": "RS",
+      "orgao": "Detran-RS — publicações de autuação de múltiplos órgãos",
+      "tipo": "editais",
+      "url": "http://stdetranrs.rs.gov.br/editais-notificacao-autuacoes-infracoes-transito",
+      "urlEvidencia": "http://stdetranrs.rs.gov.br/download/20261202164951materia_cnpj01935819000103_03122026__8_.pdf",
+      "campos": [
+        "placa",
+        "data_infracao",
+        "orgao_autuador",
+        "ait_serie",
+        "codigo_infracao",
+        "valor_nominal"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Portal atual detran.rs.gov.br/publicacoes-legais encaminha ao acervo legado oficial. GET 200; PDF de 124 páginas, item de 02/12/2026. Página 1 associa placa, data da infração, órgão, AIT, código e valor publicado. Há múltiplos órgãos, incluindo 121200, 121101 e 287850.",
+      "limites": [
+        "Acervo acessível por HTTP e content-type application/save; confirmar assinatura PDF. Múltiplos órgãos não significa cobertura de todos os órgãos do RS. Valor publicado não informa quitação. Autuação e penalidade devem ser reconciliadas por órgão + AIT."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "74ba1bb1ae371b4442713dca81ff348708df1947eeed26758a915beff73bace6",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "rs-detran-penalidade",
+      "uf": "RS",
+      "orgao": "Detran-RS — publicações de penalidade de múltiplos órgãos",
+      "tipo": "editais",
+      "url": "http://stdetranrs.rs.gov.br/editais-notificacao-imposicao-penalidades",
+      "urlEvidencia": "http://stdetranrs.rs.gov.br/download/20261126100935materia_cnpj01935819000103_27112026__12_.pdf",
+      "campos": [
+        "placa",
+        "data_infracao",
+        "orgao_autuador",
+        "ait_serie",
+        "codigo_infracao",
+        "valor_nominal"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200; PDF de 146 páginas, item de 25/11/2026 no acervo. Página 1 associa placa, data da infração, órgão, AIT, código e valor publicado. Há registros de órgãos como 121100 e 121200.",
+      "limites": [
+        "Segunda fase do mesmo acervo estadual, não uma segunda cobertura independente. Há coluna de processo administrativo de CNH que não é necessária à consulta de multas e não deve ser coletada por padrão. Sem comprovação de saldo atual."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "17828ae6527b80f7ccbbea66ea47e5b402985e8679df33bd8cf53b74d4e7600f",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "sc-blumenau-detran-editais",
+      "uf": "SC",
+      "orgao": "Detran-SC — edital publicado por Blumenau no Diário Oficial dos Municípios/CIGA",
+      "tipo": "editais",
+      "url": "https://www.diariomunicipal.sc.gov.br/?q=id:6739665",
+      "urlEvidencia": "https://s3cache.dom.sc.gov.br/atos/2024/12/DOM.BLUMENAU8801A0007412024_extrato.pdf",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "data_limite_defesa"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200; PDF de 28 páginas. Cabeçalho identifica Detran-SC e edital 741/2024 - 8.801. Página 3 associa placa, AIT, data, código e prazo de defesa. Capa vincula a publicação 6739665 à entidade Blumenau.",
+      "limites": [
+        "Amostra histórica de 2024. Distinguir entidade publicadora do órgão autuador: não atribuir automaticamente todo edital à prefeitura. Catálogo corrente e saldo atual não validados."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "90fe24344f100298d4d1b7a288d71e87c11f22adc56b3c607dbc06e06972447f",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "sc-joinville-extratos",
+      "uf": "SC",
+      "orgao": "Prefeitura de Joinville — DETRANS",
+      "tipo": "diario",
+      "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/c3190654ea9a73479a0f9c8f28d17323.pdf",
+      "urlEvidencia": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/c3190654ea9a73479a0f9c8f28d17323.pdf#page=134",
+      "campos": [
+        "numero_edital",
+        "fase",
+        "orgao",
+        "data_publicacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "indice_observado",
+      "evidencia": "GET 200; jornal 2899 de 09/02/2026, 222 páginas extraídas. Páginas 134–137 contêm extratos DETRANS que referenciam editais, incluindo 8805 456/2026 e 8806 877/2026.",
+      "limites": [
+        "Nenhuma placa encontrada no PDF; página do extrato conferida visualmente. Serve para descobrir números de editais, não para gerar resultados de multas. A íntegra com placa/AIT não foi localizada. Serviço municipal de consulta encaminha ao Detran Digital com Gov.br."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "c32dcb71424ae23a8d11e8ec60d5f4272caaf395a142e2988ed5c5fe89c34dd7",
+      "descobertaPorPlaca": false,
+      "motivoDescobertaPorPlaca": "Amostra contém extratos e números de editais, sem relação de placas e AITs."
+    },
+    {
+      "id": "sc-sie-consulta",
+      "uf": "SC",
+      "orgao": "Secretaria de Estado da Infraestrutura e Mobilidade de SC — SIE/CPMR",
+      "tipo": "consulta",
+      "url": "https://www.sie.sc.gov.br/gem/consultaAutos.do?method=consulta",
+      "urlEvidencia": "https://www.sie.sc.gov.br/gem/consultaAutos.do?method=consulta",
+      "campos": [
+        "placa_entrada",
+        "renavam_entrada",
+        "numero_auto_entrada"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "formulario_observado",
+      "evidencia": "GET 200; formulário HTML POST com entity.cdPlaca, nuRenavam e nuAuto. Sem login ou CAPTCHA visível no formulário recebido. Ajuda oficial descreve autos de rodovias estaduais.",
+      "limites": [
+        "Já constava como candidato nos documentos do projeto, sem integração. Nesta etapa foi revalidado somente o formulário; a auditoria anterior relatou resposta negativa real, sem positivo. Acesso ao formulário não comprova êxito de toda consulta nem cobertura estadual geral."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "d68fba4280b4fa11b0b57e4548abcbfbf67c60d55e729be337ac46d80353632a",
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "se-detran-portal",
+      "uf": "SE",
+      "orgao": "DETRAN-SE",
+      "tipo": "consulta",
+      "url": "https://www.detran.se.gov.br/",
+      "urlEvidencia": "https://www.detran.se.gov.br/",
+      "campos": [],
+      "acesso": "inconclusivo",
+      "validacao": "bloqueado",
+      "evidencia": "GET direto em 07/12/2026 retornou403 Attention Required/Cloudflare. Leitura web institucional descreve login Gov.br e outros serviços; não houve consulta nesta rodada.",
+      "limites": [
+        "Não insistido após bloqueio",
+        "Não atribuir ausência de multa a 403",
+        "Não há alternativa automática por placa confirmada para SE neste levantamento"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "se-smtt-aracaju-editais",
+      "uf": "SE",
+      "orgao": "SMTT Aracaju",
+      "tipo": "editais",
+      "url": "https://smtt.aracaju.se.gov.br/consultar-editais/",
+      "urlEvidencia": "https://smtt.aracaju.se.gov.br/consultar-editais/",
+      "campos": [
+        "placa_ou_ait_ou_periodo",
+        "recaptcha"
+      ],
+      "acesso": "captcha",
+      "validacao": "formulario_observado",
+      "evidencia": "GET200,456106 bytes. Formulário alterna placa/número/data e anuncia verificação para liberar pesquisa. JavaScript público confirma SMTT_EDITAIS_RECAPTCHA_CONFIGURED=true e renderização de grecaptcha.",
+      "limites": [
+        "Nenhuma pesquisa enviada",
+        "Sem solver ou contorno; não é alternativa automática gratuita validada",
+        "Schema de resposta no cliente não comprova dados reais"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": null,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+    },
+    {
+      "id": "sp-piracicaba-diario",
+      "uf": "SP",
+      "orgao": "Prefeitura de Piracicaba",
+      "tipo": "diario",
+      "url": "https://diariooficial.piracicaba.sp.gov.br/download/2020/03/30/",
+      "urlEvidencia": "https://diariooficial.piracicaba.sp.gov.br/download/2020/03/30/",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_infracao",
+        "orgao_autuador"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200; PDF de 8 páginas, edição de 30/03/2020. Página 6: órgão 268750, placa, AIT com espaços, código e data da infração.",
+      "limites": [
+        "Amostra validada é de 2020. Foi localizada também edição de 19/12/2025 com edital, mas seu download terminou por timeout; não a contar como extraída. Necessário preservar e validar normalização do AIT com espaços. Sem saldo atual."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "599a6e23f7fce2dd426061e5fd37b5fb0bab371d1b2ba8840cbb630cae76a12b",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "sp-presidente-prudente-diario",
+      "uf": "SP",
+      "orgao": "Prefeitura de Presidente Prudente",
+      "tipo": "diario",
+      "url": "https://diario.presidenteprudente.sp.gov.br/documento/view/6261/edital-de-autuacao-de-multa-19312024",
+      "urlEvidencia": "https://diario.presidenteprudente.sp.gov.br/documento/view/6261/edital-de-autuacao-de-multa-19312024",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET 200; tabela HTML do edital de autuação 1931/2024 contém placa, AIT e data da infração em cada registro amostrado.",
+      "limites": [
+        "Amostra histórica de 2024. Índice recente e cobertura integral ainda não avaliados. Não comprova débito ou saldo atual."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "0434a26c04904e1f37b2bbf15622de718addb8e09526764ca40f830f4dae45d8",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "to-detran-doe",
+      "uf": "TO",
+      "orgao": "Detran-TO / Diário Oficial do Tocantins",
+      "tipo": "diario",
+      "url": "https://doe.to.gov.br/",
+      "urlEvidencia": "https://doe.to.gov.br/diario/5839/download#page=77",
+      "campos": [
+        "placa",
+        "uf",
+        "orgao",
+        "ait",
+        "data_infracao",
+        "hora_infracao",
+        "codigo_infracao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "Nova prova local: DOE 7195 de 03/12/2026, 936.881 bytes, 87 páginas. Extraídas páginas 1, 77 e 78; página 77 contém placa/UF, órgão, AIT, data, horário e código e edital de penalidade 001784/2026.",
+      "limites": [
+        "Tabela anterior e novo cabeçalho de fase convivem na mesma página; parser precisa respeitar seção. Só recorte examinado, sem cobertura integral ou saldo atual."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    }
+  ],
+  "descartadas": [
+    {
+      "id": "ce-amc-fortaleza",
+      "uf": "CE",
+      "orgao": "AMC Fortaleza",
+      "tipo": "consulta",
+      "url": "https://portaldeservicos.amc.fortaleza.ce.gov.br/#/servicos/recibos",
+      "urlEvidencia": "https://portaldeservicos.amc.fortaleza.ce.gov.br/#/servicos/consulta-multas-suv",
+      "campos": [
+        "recibos: chassi/placa/renavam",
+        "SUV: CPF/CNPJ",
+        "SUV: hCaptcha"
+      ],
+      "acesso": "captcha",
+      "validacao": "formulario_observado",
+      "evidencia": "Navegador real: Recibos consulta DRV/RRD; menu Veicular aponta radar.serpro.gov.br/main.html#/cidadao. SUV declara multas não atribuídas a veículo, pede CPF/CNPJ e mostra hCaptcha.",
+      "limites": [
+        "Recibos não são extrato de multas",
+        "SUV não descobre multas por placa",
+        "Nenhum dado enviado ou CAPTCHA resolvido",
+        "Não fornece alternativa automática demonstrada ao Radar"
+      ],
+      "integrada": false,
+      "fonteOficial": true,
+      "descobertaPorPlaca": false,
+      "verificadoEm": "2026-12-07",
+      "motivoDescobertaPorPlaca": "Recibos DRV/RRD e multas não vinculadas a veículo não constituem consulta de multas por placa.",
+      "motivoDescarte": "Fluxo de recibos e multas não vinculadas a veículo; não é fonte de descoberta de multas por placa."
+    }
+  ],
+  "plataformasComunitarias": [
+    {
+      "id": "querido-diario",
+      "nome": "Querido Diário — Open Knowledge Brasil",
+      "fonteOficial": false,
+      "url": "https://queridodiario.org.br/",
+      "repositorio": "https://github.com/okfn-brasil/querido-diario",
+      "licencaCodigo": "MIT",
+      "urlLicenca": "https://github.com/okfn-brasil/querido-diario/blob/main/LICENSE.md",
+      "documentacaoApi": "https://docs.queridodiario.ok.org.br/pt-br/latest/utilizando/api-publica.html",
+      "urlApiObservada": "https://api.queridodiario.org.br",
+      "verificadoEm": "2026-12-07",
+      "evidencia": "Frontend público aponta a API informada. Nesta sessão, consultas à API retornaram timeout ou HTTP 503; não houve resposta de busca bem-sucedida. Árvore do diretório querido_diario_raspadores, SHA 6e1011ebef11f8c3ef75685648c9b2f63d5480df: 449 arquivos Python específicos por UF em 26 UFs, sem AC.",
+      "limites": [
+        "Contagem de arquivos não equivale a municípios ativos, consultas operacionais ou cobertura de multas.",
+        "Há raspadores que habilitam Zyte pago; a licença MIT não assegura execução gratuita de todo fluxo.",
+        "Reutilização de código deve preservar a licença e validar acesso direto sem serviços pagos.",
+        "Conteúdo de diários não substitui extrato atual de débitos nem fonte oficial de origem."
+      ],
+      "integrada": false
+    }
+  ]
+}

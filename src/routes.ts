@@ -23,6 +23,7 @@ import { relatorioPdf } from './controllers/RelatorioPdfController';
 import middleware, { authenticate, validateMG } from './middleware/middleware';
 
 routes.post('/multas', authenticate, consulta.index);
+routes.post('/multas/nacional', authenticate, consulta.nacional);
 routes.get('/relatorios/:id.pdf', relatorioPdf.index);
 routes.post('/multas/mg', validateMG, mg.index);
 routes.post('/multas/al', middleware, al.index);

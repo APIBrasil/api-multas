@@ -5,14 +5,13 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.chaveConsultaPublica = void 0;
 const node_path_1 = __importDefault(require("node:path"));
-/** Distingue consultas validadas sem invalidar o período automático a cada virada de dia. */
-function chaveConsultaPublica(entrada, consulta) {
+function chaveConsultaPublica(entrada, consulta, perfil = 'publica') {
     var _a;
     const periodo = entrada.dataInicial === undefined && entrada.dataFinal === undefined
         ? ['padrao', entrada.anoFabricacao === undefined ? null : Number(entrada.anoFabricacao)]
         : ['explicito', consulta.dataInicial, consulta.dataFinal];
     return JSON.stringify([
-        'consulta-publica-v3', consulta.placa,
+        perfil === 'nacional' ? 'consulta-nacional-v1' : 'consulta-publica-v3', consulta.placa,
         (_a = consulta.renavam) !== null && _a !== void 0 ? _a : null,
         consulta.incluirPagas, periodo,
         process.env.PUBLIC_BASE_URL || `http://localhost:${process.env.PORT || 3000}`,

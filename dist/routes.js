@@ -48,6 +48,7 @@ const ConsultaController_1 = require("./controllers/ConsultaController");
 const RelatorioPdfController_1 = require("./controllers/RelatorioPdfController");
 const middleware_1 = __importStar(require("./middleware/middleware"));
 routes.post('/multas', middleware_1.authenticate, ConsultaController_1.consulta.index);
+routes.post('/multas/nacional', middleware_1.authenticate, ConsultaController_1.consulta.nacional);
 routes.get('/relatorios/:id.pdf', RelatorioPdfController_1.relatorioPdf.index);
 routes.post('/multas/mg', middleware_1.validateMG, MGController_1.mg.index);
 routes.post('/multas/al', middleware_1.default, ALController_1.al.index);

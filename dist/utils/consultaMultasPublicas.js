@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.consultarMultasPublicas = exports.prepararConsultaMultasPublicas = exports.ErroRelatorioPdf = void 0;
+exports.consultarMultasNacionais = exports.consultarMultasPublicas = exports.prepararConsultaMultasPublicas = exports.ErroRelatorioPdf = void 0;
 const DERMGController_1 = require("../controllers/DERMGController");
 const DiarioMGController_1 = require("../controllers/DiarioMGController");
 const MGController_1 = require("../controllers/MGController");
@@ -11,6 +11,7 @@ const acervoUberlandia_1 = require("./acervoUberlandia");
 const diarioMunicipalAMM_1 = require("./diarioMunicipalAMM");
 const editaisSantos_1 = require("./editaisSantos");
 const multasDetranCE_1 = require("./multasDetranCE");
+const consultaFontesNacionais_1 = require("./consultaFontesNacionais");
 const consultaFiscalMG_1 = require("./consultaFiscalMG");
 const relatorioConsultaPdf_1 = require("./relatorioConsultaPdf");
 const armazenamentoRelatoriosPdf_1 = require("./armazenamentoRelatoriosPdf");
@@ -144,8 +145,8 @@ async function conferirAutosMunicipais(autos, placa, renavam, incluirPagas, diag
     }
     return resultado.filter((auto) => auto !== null);
 }
-async function consultarMultasPublicas(entrada, consultarDetran = (placa, renavam) => MGController_1.mg.scrap(placa, renavam), descreverDetran = MGController_1.descreverErroDetranMG) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+async function consultarMultasPublicas(entrada, consultarDetran = (placa, renavam) => MGController_1.mg.scrap(placa, renavam), descreverDetran = MGController_1.descreverErroDetranMG, perfil = 'publica') {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
     const { placa, renavam, dataInicial, dataFinal, incluirPagas } = entrada;
     const diagnostico = { falhas: new Set(), fontesConsultadas: new Set() };
     const consultarFiscal = () => {
@@ -153,23 +154,29 @@ async function consultarMultasPublicas(entrada, consultarDetran = (placa, renava
             diagnostico.fontesConsultadas.add('SEF-MG');
         return (0, consultaFiscalMG_1.consultarFiscalMG)(placa, renavam);
     };
-    const [der, detran, diarios, consultaFiscal, ceara] = await Promise.all([
+    const [der, detran, diarios, consultaFiscal, ceara, nacionais] = await Promise.all([
         renavam ? consultarFonte('DER-MG', () => DERMGController_1.derMg.scrap(placa, renavam), DERMGController_1.descreverErroDerMG, diagnostico) : undefined,
-        renavam ? consultarFonte('DETRAN-MG', () => consultarDetran(placa, renavam), descreverDetran, diagnostico) : undefined,
+        renavam && perfil === 'publica' ? consultarFonte('DETRAN-MG', () => consultarDetran(placa, renavam), descreverDetran, diagnostico) : undefined,
         consultarDiarios(placa, dataInicial, dataFinal, diagnostico),
         consultarFiscal(),
         renavam ? consultarFonte('DETRAN-CE', () => multasDetranCE_1.multasDetranCE.consultar(placa, renavam), multasDetranCE_1.descreverErroMultasDetranCE, diagnostico) : undefined,
+        perfil === 'nacional' ? consultaFontesNacionais_1.fontesNacionais.consultar(entrada) : undefined,
     ]);
+    for (const fonte of (_a = nacionais === null || nacionais === void 0 ? void 0 : nacionais.fontesConsultadas) !== null && _a !== void 0 ? _a : [])
+        diagnostico.fontesConsultadas.add(fonte);
+    for (const falha of (_b = nacionais === null || nacionais === void 0 ? void 0 : nacionais.falhas) !== null && _b !== void 0 ? _b : [])
+        diagnostico.falhas.add(falha);
     const [diario, uberlandia, amm, acervo, santos] = diarios;
     const placaAnterior = (0, DERMGController_1.obterPlacaAnteriorConfirmada)(der, placa, renavam);
     const [diarioAnterior, uberlandiaAnterior, ammAnterior, acervoAnterior, santosAnterior] = placaAnterior
         ? await consultarDiarios(placaAnterior, dataInicial, dataFinal, diagnostico) : [];
     const editais = (der === null || der === void 0 ? void 0 : der.autos.length) ? undefined : await consultarFonte('DER-MG-EDITAIS', () => editaisDerMG_1.editaisDerMG.consultar(placa), editaisDerMG_1.descreverErroEditaisDerMG, diagnostico);
-    const publicacoes = [...((_a = diario === null || diario === void 0 ? void 0 : diario.publicacoes) !== null && _a !== void 0 ? _a : []), ...((_b = diarioAnterior === null || diarioAnterior === void 0 ? void 0 : diarioAnterior.publicacoes) !== null && _b !== void 0 ? _b : [])];
+    const publicacoes = [...((_c = diario === null || diario === void 0 ? void 0 : diario.publicacoes) !== null && _c !== void 0 ? _c : []), ...((_d = diarioAnterior === null || diarioAnterior === void 0 ? void 0 : diarioAnterior.publicacoes) !== null && _d !== void 0 ? _d : [])];
     const autos = unirOcorrencias([
-        ...((_c = ceara === null || ceara === void 0 ? void 0 : ceara.ocorrencias) !== null && _c !== void 0 ? _c : []),
-        ...(0, respostaDebitosMG_1.ocorrenciasDerMG)((_d = der === null || der === void 0 ? void 0 : der.autos) !== null && _d !== void 0 ? _d : []),
-        ...(0, respostaDebitosMG_1.ocorrenciasDetranMG)((_e = detran === null || detran === void 0 ? void 0 : detran.multas) !== null && _e !== void 0 ? _e : []),
+        ...((_e = ceara === null || ceara === void 0 ? void 0 : ceara.ocorrencias) !== null && _e !== void 0 ? _e : []),
+        ...((_f = nacionais === null || nacionais === void 0 ? void 0 : nacionais.ocorrencias) !== null && _f !== void 0 ? _f : []),
+        ...(0, respostaDebitosMG_1.ocorrenciasDerMG)((_g = der === null || der === void 0 ? void 0 : der.autos) !== null && _g !== void 0 ? _g : []),
+        ...(0, respostaDebitosMG_1.ocorrenciasDetranMG)((_h = detran === null || detran === void 0 ? void 0 : detran.multas) !== null && _h !== void 0 ? _h : []),
         ...(0, respostaDebitosMG_1.ocorrenciasDiarioMG)(publicacoes),
         ...(uberlandia !== null && uberlandia !== void 0 ? uberlandia : []),
         ...(uberlandiaAnterior !== null && uberlandiaAnterior !== void 0 ? uberlandiaAnterior : []),
@@ -179,15 +186,15 @@ async function consultarMultasPublicas(entrada, consultarDetran = (placa, renava
         ...(ammAnterior !== null && ammAnterior !== void 0 ? ammAnterior : []),
         ...(santos !== null && santos !== void 0 ? santos : []),
         ...(santosAnterior !== null && santosAnterior !== void 0 ? santosAnterior : []),
-        ...((_f = editais === null || editais === void 0 ? void 0 : editais.ocorrencias) !== null && _f !== void 0 ? _f : []),
+        ...((_j = editais === null || editais === void 0 ? void 0 : editais.ocorrencias) !== null && _j !== void 0 ? _j : []),
     ]);
     const ocorrencias = await conferirAutosMunicipais(autos, placa, renavam, incluirPagas, diagnostico);
     const lista = ocorrencias.length || detran ? ocorrencias : null;
     // A ausência no CE é restrita a essa fonte; sozinha não resolve a consulta agregada.
-    const resultadosPorFonte = ceara ? [{
-            fonte: ceara.fonte, quantidade: ceara.quantidade,
-            totalAPagarConhecido: ceara.totalAPagarConhecido, abrangencia: 'fonte_consultada',
-        }] : [];
+    const resultadosPorFonte = [...(ceara ? [{
+                fonte: ceara.fonte, quantidade: ceara.quantidade,
+                totalAPagarConhecido: ceara.totalAPagarConhecido, abrangencia: 'fonte_consultada',
+            }] : []), ...((_k = nacionais === null || nacionais === void 0 ? void 0 : nacionais.resultadosPorFonte) !== null && _k !== void 0 ? _k : [])];
     const fiscal = (0, consultaFiscalMG_1.validarValidadeFiscal)(consultaFiscal);
     const data = (0, respostaDebitosMG_1.montarDadosDebitosMG)(placa, renavam !== null && renavam !== void 0 ? renavam : null, lista, publicacoes, fiscal.resultado);
     // Buscas vazias em acervos parciais não confirmam a ausência de débitos do veículo.
@@ -204,13 +211,13 @@ async function consultarMultasPublicas(entrada, consultarDetran = (placa, renava
             fontesConsultadas, fontesIndisponiveis: [...diagnostico.falhas].sort(),
             fiscal: {
                 status: fiscal.status,
-                exercicios: (_g = fiscal.resultado) === null || _g === void 0 ? void 0 : _g.exercicios,
-                consultadoEm: (_j = (_h = fiscal.resultado) === null || _h === void 0 ? void 0 : _h.consultadoEm) !== null && _j !== void 0 ? _j : undefined,
+                exercicios: (_l = fiscal.resultado) === null || _l === void 0 ? void 0 : _l.exercicios,
+                consultadoEm: (_o = (_m = fiscal.resultado) === null || _m === void 0 ? void 0 : _m.consultadoEm) !== null && _o !== void 0 ? _o : undefined,
             },
         });
         pdf = await (0, armazenamentoRelatoriosPdf_1.publicarRelatorioPdf)(arquivo);
     }
-    catch (_k) {
+    catch (_p) {
         // Falha do relatório é do servidor, não uma indisponibilidade de fonte nem uma consulta bem-sucedida sem PDF.
         throw new ErroRelatorioPdf();
     }
@@ -220,3 +227,7 @@ async function consultarMultasPublicas(entrada, consultarDetran = (placa, renava
     };
 }
 exports.consultarMultasPublicas = consultarMultasPublicas;
+function consultarMultasNacionais(entrada) {
+    return consultarMultasPublicas(entrada, undefined, undefined, 'nacional');
+}
+exports.consultarMultasNacionais = consultarMultasNacionais;
