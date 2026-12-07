@@ -1,18 +1,30 @@
 # Alternativas gratuitas nas 27 UFs
 
-Pesquisa verificada em **07/12/2026**, horário de Brasília. O [catálogo JSON](../scripts/dados/fontes-gratuitas.json) reúne **59 entradas**, incluindo fontes federais, municipais, rodoviárias e estaduais. Há evidência de documentos ou consultas com placa e auto de infração em **25 UFs**. Em **PI e SE**, a descoberta automática por placa continua sem comprovação. Isso mede a abrangência da pesquisa, não a cobertura integral da API.
+Pesquisa verificada em **07/12/2026**, horário de Brasília. O [catálogo JSON](../scripts/dados/fontes-gratuitas.json) reúne **62 entradas**, incluindo fontes federais, municipais, rodoviárias e estaduais. Há evidência de documentos ou consultas com placa e auto de infração em **25 UFs**. Em **PI e SE**, a descoberta automática por placa continua sem comprovação. Isso mede a abrangência da pesquisa, não a cobertura integral da API.
 
-O caminho gratuito usa páginas oficiais, documentos públicos e processamento local. A nova integração de Manaus e o script de inspeção não exigem assinatura, chave comercial, solver de CAPTCHA ou proxy pago. O projeto ainda contém handlers legados com dependências de serviços pagos; eles não são acionados pela rota nacional. Executar localmente consome rede, armazenamento e processamento do próprio computador, sem exigir contratação de infraestrutura.
+O caminho gratuito usa páginas oficiais, documentos públicos e processamento local. As integrações de Manaus, SIE-SC, Boa Vista/RR, DER-PE e o script de inspeção não exigem assinatura, chave comercial, solver de CAPTCHA ou proxy pago. O projeto ainda contém handlers legados com dependências de serviços pagos; eles não são acionados pela rota nacional. Executar localmente consome rede, armazenamento e processamento do próprio computador, sem exigir contratação de infraestrutura.
 
 ## Resultado já integrado: IMMU Manaus
 
 O [Portal de Mobilidade do IMMU](https://portalmobilidade.prodam.am.gov.br/) oferece um fluxo público de consulta de notificações. A chamada usada pelo portal respondeu sem login, cookies ou CAPTCHA em duas amostras da lista fornecida: **5 e 7 autos**, com placa e Renavam conferidos em cada item. O segundo resultado incluiu notificações NIP e NA. As quantidades antigas da lista não são uma referência atual de acurácia: as datas fornecidas não têm ano e o escopo do órgão pode ser diferente.
 
-O adaptador `IMMU-MANAUS` participa de `POST /multas/nacional`, em paralelo com DER-ES, Goinfra e SIT-BA e com as fontes públicas existentes. Ele confere identidade, quantidade declarada, duplicidades e formato dos autos antes de publicar o resultado. A cobertura é do **IMMU de Manaus**, não de todos os órgãos do Amazonas. O valor informado pelo portal fica separado do saldo: `valorAPagar` e `totalAPagarConhecido` permanecem `null`.
+O adaptador `IMMU-MANAUS` participa de `POST /multas/nacional`, em paralelo com DER-ES, Goinfra, SIT-BA, SIE-SC, Boa Vista/RR e DER-PE e com as fontes públicas existentes. Ele confere identidade, quantidade declarada, duplicidades e formato dos autos antes de publicar o resultado. A cobertura é do **IMMU de Manaus**, não de todos os órgãos do Amazonas. O valor informado pelo portal fica separado do saldo: `valorAPagar` e `totalAPagarConhecido` permanecem `null`.
 
 A amostra sem notificações retornou código `0137`, lista vazia e mensagem sem identificação do veículo. Esse formato não comprova “nada consta”; o adaptador retorna diagnóstico de resposta não validada. Falha de uma fonte não elimina ocorrências obtidas nas demais.
 
 O replay de 24 horas continua igual. Um resultado já armazenado pode não conter a nova fonte até vencer. Os limites conhecidos do cache compartilhado entre processos continuam descritos na [auditoria técnica](analise-consulta-nacional.md#auditoria-da-implementação-e-do-replay).
+
+## Novas integrações do pente fino nacional
+
+Três agentes pesquisaram portais oficiais, endpoints e código aberto nas 27 UFs. A [síntese com contratos e exemplos](pente-fino-nacional.md) separa integração, pesquisa documental e bloqueios encontrados.
+
+| Fonte integrada em POST /multas/nacional | Verificação real | Limites |
+| --- | --- | --- |
+| SIE-SC | Um auto com placa identificada; consulta direta pelo adaptador em 248 ms. | Rodovias estaduais SIE/CPMR. Valor e saldo desconhecidos. Alerta vazio sem identidade gera erro. |
+| DOM-BOA-VISTA | Três autos em duas edições de 2018; nova consulta pelo adaptador em 4,5 s. | Autuações municipais no formato reconhecido. Busca por placa, até três PDFs no período; sem saldo atual. |
+| DER-PE-EDITAIS | Duas consultas novas confirmaram os autos em 37,9 s e 13,1 s. Uma tentativa anterior expirou em 45 s. Dois positivos também reproduzidos com PDFs oficiais salvos. | Autuação e penalidade, período de publicação explícito, até três PDFs. O portal oscilou; erro não vira resultado vazio. |
+
+Os coletores de RR e PE limitam cada PDF a 20 MiB e o conjunto a 40 MiB. Período fora do catálogo, excesso de documentos ou formato desconhecido produz diagnóstico por fonte, sem afirmar ausência de multas. As consultas históricas conservam saldo desconhecido e não alteram o replay já armazenado por 24 horas.
 
 ## Evidências por UF
 
@@ -33,17 +45,17 @@ O replay de 24 horas continua igual. Um resultado já armazenado pode não conte
 | MG | [Pará de Minas](https://diario.parademinas.mg.gov.br/20255) e [São Sebastião do Paraíso](https://www.ssparaiso.mg.gov.br/storage/jornal/files/2026/02/jornal-oficial-edicao-511-1-marco-pdf.pdf) | HTML com 11 registros em 18/09/2026; PDF de 28 páginas em 01/03/2026. Novas candidatas municipais além das fontes MG existentes. |
 | MS | [Detran no DOE 12341, suplemento](https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/11/27/DO12341_27_11_2026_SUP_1.pdf#page=59) | Documento de 27/11/2026, 146 páginas; páginas amostradas contêm placa/AIT/valor. Não foi extraído o acervo inteiro. |
 | MT | [Resultado JARI/Sinfra](https://www5.sefaz.mt.gov.br/documents/d/sinfra/publicacao_resultado_outubro-4_jari-1_sinfra_doe_29367_30-11-2026_fl-20-a-22) | Documento de 30/11/2026, 3 páginas, com placa/AIT e cancelamentos. Não somar autos cancelados como dívida. |
-| PA | [DOM de Belém hospedado pelo TCM-PA](https://www.tcmpa.tc.br/mural-de-licitacoes/licitacoes/arquivo-s3/gZkBnLyIjM0ETMfRjM5AjMx8FNy0SOw0CNw8VbvR2LxUDN4QDM08iMzYDNx8CNx8CNyAjM/0ITL5ATL0AzXN9ER#page=59) | Placa/AIT em edição de **04/09/2024**, 65 páginas. Evidência histórica; catálogo atual ainda não confirmado. |
+| PA | [DOM de Belém hospedado pelo TCM-PA](https://www.tcmpa.tc.br/mural-de-licitacoes/licitacoes/arquivo-s3/gZkBnLyIjM0ETMfRjM5AjMx8FNy0SOw0CNw8VbvR2LxUDN4QDM08iMzYDNx8CNx8CNyAjM/0ITL5ATL0AzXN9ER#page=59) | Placa/AIT em edição de **04/09/2024**, 65 páginas. Evidência histórica. Novo índice JSON oficial de Belém respondeu com publicações de dezembro/2026, ainda sem ingestão de multas. |
 | PB | [SITTRANS Itaporanga](https://itaporanga.pb.gov.br/cidadao/editais_de_notificacao) | NA 061/2026, 3 páginas; catálogo com publicações em 30/11/2026. Total anunciado pelo site não equivale a arquivos ingeridos. |
-| PE | [DER](https://www.der.pe.gov.br/transito-menu/notificacao-de-autuacao/1472-2026), [CTTU Recife](https://cttu.recife.pe.gov.br/2026-0) e [Caruaru](https://amc.caruaru.pe.gov.br/site/notificacaoinf.php) | DER teve dois positivos da lista em documentos; Caruaru NA 0011/2026 tem 24 páginas. Candidatas documentais, ainda não adaptadores da rota. |
+| PE | [DER](https://www.der.pe.gov.br/transito-menu/notificacao-de-autuacao/1472-2026), [CTTU Recife](https://cttu.recife.pe.gov.br/2026-0) e [Caruaru](https://amc.caruaru.pe.gov.br/site/notificacaoinf.php) | DER integrado: dois positivos pela rede e reproduzidos em PDFs oficiais salvos; houve timeout em outra tentativa. Caruaru NA 0011/2026 tem 24 páginas e permanece candidata. |
 | PI | [SETRANS no DOE 12/2026](https://www.diario.pi.gov.br/doe/files/diarios/anexo/783dfaa1-98bc-4407-8e27-bbaf2a181cc6/DOEPI_12_2026.pdf#page=132) e [STRANS](https://antigo-strans.pmt.pi.gov.br/notificacao-por-edital-2026/) | **Lacuna:** DOE tem AIT, mas não placa nas tabelas examinadas; pode ajudar somente quando o auto já é conhecido. STRANS expirou no acesso. |
 | PR | [CMTU/Londrina, JO 5791](https://portal.londrina.pr.gov.br/images/stories/jornalOficial/Jornal-5791-Assinado.pdf#page=10) e [editais no DER](https://www.der.pr.gov.br/webservices/der/notificacoes) | Londrina: 39 páginas em 09/06/2026, placa/AIT. DER: busca pública com negativo explícito; PDF do catálogo de 03/12/2026 tem 43 páginas e autos Detran/PR. Histórico, sem saldo atual e ainda não integrado. [Limites e contrato](detran-pr.md). |
 | RJ | [SMTR/Rio no Diário Oficial](https://doweb.rio.rj.gov.br/portal/edicoes/download/14712#page=2) | Suplemento de 04/03/2026, 139 páginas; edital 28/2026 com placa/AIT. Consulta legada exige CAPTCHA; DER apresentou falha TLS. |
 | RN | [SEMUTRAN Caicó](https://www.caico.rn.gov.br/secretaria.php?sec=155) | NA 61/2026, 7 páginas; publicações de 16/11/2026. Mossoró/Natal não tiveram documentos extraídos nesta etapa. |
 | RO | [SEMTRAN Porto Velho / AROM](https://semtran.portovelho.ro.gov.br/artigo/19489) | Edição 4368 de 26/11/2026, PDF de 408 páginas, com placa/AIT nas páginas examinadas. Recorte municipal. |
-| RR | [Detran no DOE](https://api.transparencia.rr.gov.br/storage/legislacoes/5c3762f4-8d4e-467c-87f2-bcfec25465ef.pdf#page=74) e [JARI Boa Vista](https://publicacoes.boavista.rr.gov.br/ler/diario/6602) | DOE de 19/11/2026 com autos suspensivos; DOM de 26/05/2026 com decisões. Escopos específicos, sem comprovação de débito. |
+| RR | [Detran no DOE](https://api.transparencia.rr.gov.br/storage/legislacoes/5c3762f4-8d4e-467c-87f2-bcfec25465ef.pdf#page=74) e [JARI Boa Vista](https://publicacoes.boavista.rr.gov.br/ler/diario/6602) | DOM integrado para autuações municipais reconhecidas: três AITs em publicações de 2018. DOE de 19/11/2026 e JARI de 26/05/2026 permanecem outras candidatas, sem saldo. |
 | RS | [Autuações](http://stdetranrs.rs.gov.br/editais-notificacao-autuacoes-infracoes-transito) e [penalidades](http://stdetranrs.rs.gov.br/editais-notificacao-imposicao-penalidades) | PDFs de 124 e 146 páginas, itens de dezembro/novembro de 2026, com diversos órgãos autuadores. Duas fases do mesmo acervo, não duas coberturas independentes. |
-| SC | [Detran/Blumenau no CIGA](https://www.diariomunicipal.sc.gov.br/?q=id:6739665) | Edital 741/2024, 28 páginas com placa/AIT. SIE tem formulário observado; extratos de Joinville examinados não contêm placas. |
+| SC | [Detran/Blumenau no CIGA](https://www.diariomunicipal.sc.gov.br/?q=id:6739665) | Edital 741/2024, 28 páginas com placa/AIT. SIE/CPMR integrada com um auto confirmado pela rede; valor e saldo desconhecidos. Extratos de Joinville examinados não contêm placas. |
 | SE | [Editais SMTT Aracaju](https://smtt.aracaju.se.gov.br/consultar-editais/) | **Lacuna:** formulário com placa/AIT/data e reCAPTCHA ativo. Detran apresentou bloqueio; não foi extraído um anexo alternativo com placas. |
 | SP | [Presidente Prudente](https://diario.presidenteprudente.sp.gov.br/documento/view/6261/edital-de-autuacao-de-multa-19312024) e [Piracicaba](https://diariooficial.piracicaba.sp.gov.br/download/2020/03/30/) | HTML de **2024** e PDF de **2020** confirmados. Santos já existe na API; estas amostras não comprovam atualização estadual. |
 | TO | [DOE 7195](https://doe.to.gov.br/diario/5839/download#page=77) | Documento de 03/12/2026, 87 páginas, com placa/UF/órgão/AIT. Distinguir as fases conforme os cabeçalhos. |
@@ -95,7 +107,7 @@ Quatro páginas do catálogo foram verificadas pelo script em 07/12/2026:
 
 Esses resultados verificam o modo de inspeção. A extração de documentos e a confirmação de autos descritas nas seções anteriores foram feitas separadamente. A chamada real pelo adaptador IMMU retornou cinco autos em 421 ms nesta amostra; essa duração não mede o endpoint nacional completo.
 
-`npm test`, executado com Node 24.23.0, compilou TypeScript e passou **580 testes**, sem falhas, na verificação final. A primeira tentativa teve sete falhas no hook de inicialização do Camoufox, por timeout da sondagem gráfica; o grupo isolado e a suíte completa passaram depois sem alteração de código. Também passaram a verificação de sintaxe do CLI, a conferência estrutural do catálogo, os links locais da documentação e `git diff --check`.
+Após a integração de SC, RR e PE, `npm test` no Node 24.23.0 compilou TypeScript e passou **717 testes**, sem falhas. Também passaram a conferência estrutural do catálogo de 62 entradas, seu CLI offline, os links locais da documentação e `git diff --check`. As consultas reais das fontes foram verificadas separadamente dos testes automatizados.
 
 ## Como ampliar sem contratar serviços
 
@@ -104,7 +116,7 @@ O maior ganho vem de **ingerir cada documento uma vez e consultar um índice loc
 Prioridades apoiadas nas evidências:
 
 1. **DNIT, PRF e RS:** catálogos e PDFs concretos com alcance por órgão, sem depender da UF de registro do veículo. Percorrer catálogos e fases com limites, registrar cobertura temporal e falhas de atualização.
-2. **AL, DER-PE, CTTU, Serra e Rio:** documentos recentes com identificação de auto/placa. Validar múltiplos layouts e fases antes de integrar os parsers.
+2. **AL, CTTU, Serra e Rio:** documentos recentes com identificação de auto/placa. Validar múltiplos layouts e fases antes de integrar os parsers. No DER-PE já integrado, ampliar para ingestão incremental sem repetir downloads por veículo.
 3. **Municípios e diários estaduais:** incorporar Itaporanga, Caicó, Caruaru, Pará de Minas e os demais exemplos comprovados. Ampliar fontes municipais progressivamente, sem confundir uma cidade com toda a UF.
 4. **PI e SE:** procurar anexos completos, catálogos públicos alternativos e contribuições locais. Um formulário protegido ou edital sem placa permanece candidato, sem pagar por solver e sem declarar resultado vazio.
 

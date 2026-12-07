@@ -1,6 +1,6 @@
 # Análise aprofundada da consulta nacional
 
-Verificação: **07/12/2026**, horário de Brasília. Base: commit `312b780` e alterações locais da rota nacional. Este relatório complementa a [matriz das 27 UFs](cobertura-nacional.md), com novas consultas públicas, leitura de documentos e auditoria de concorrência. As novas fontes pesquisadas aqui ainda não foram integradas; os defeitos descritos permanecem pendentes de correção.
+Verificação: **07/12/2026**, horário de Brasília. Base: commit `312b780` e alterações locais da rota nacional. Este relatório complementa a [matriz das 27 UFs](cobertura-nacional.md), com novas consultas públicas, leitura de documentos e auditoria de concorrência. Este relatório preserva o diagnóstico daquela etapa. O [pente fino posterior](pente-fino-nacional.md) registra as integrações novas de SC, RR e PE; os defeitos de concorrência descritos abaixo não foram corrigidos por essa ampliação.
 
 ## Conclusão e alcance
 

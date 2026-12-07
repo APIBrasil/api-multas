@@ -460,20 +460,31 @@
       "uf": "DF",
       "orgao": "DER-DF",
       "tipo": "editais",
-      "url": "https://www.der.df.gov.br/w/notificacao-por-edital",
-      "urlEvidencia": "https://www.der.df.gov.br/notificacao-de-autuacao",
-      "campos": [],
-      "acesso": "inconclusivo",
-      "validacao": "indice_observado",
-      "evidencia": "Índice oficial de 24/07/2026 oferece autuação e penalidade antes/depois de 2017. Links foram seguidos por web e GET; páginas renderizaram sem formulário ou arquivo de notificação utilizável.",
+      "url": "https://www.der.df.gov.br/notificacao-de-autuacao",
+      "urlEvidencia": "https://arquivos.der.df.gov.br/NOT?tipo=1&ano=2026",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_desdobramento",
+        "prazo_notificacao",
+        "publicacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "documento_extraido",
+      "evidencia": "GET público do catálogo em iframe, com filtros tipo, ano e page. Duas páginas de autuações publicadas em 2026 retornaram 25 e 23 entradas, incluindo publicação de 27/11/2026. O link /NOT/ITM/DWL com type=3 da lista do edital 93/2026 retornou PDF HTTP 200 de 498.388 bytes; suas 131 páginas foram extraídas com placa, AIT, data, enquadramento e prazo de notificação. Nenhuma placa da amostra fornecida foi encontrada nesse documento.",
       "limites": [
-        "Não conta como coletor documental operacional. A alternativa comprovada para DF nesta rodada é o documento específico JARI/SINJ, registrado separadamente."
+        "Não integrado. Um documento extraído não comprova cobertura de todo o acervo nem ausência de multas para a amostra.",
+        "O ano do filtro corresponde à publicação; a lista inclui edital 105/2025 publicado em 06/01/2026 e contém um rótulo 47/2060 que requer validação documental.",
+        "Os valores opacos do parâmetro file mudam entre acessos: descobrir os links no índice. type=1 é o extrato do DODF; type=3 é a lista de veículos.",
+        "Histórico do DER-DF, sem valor ou saldo atual. Prazo de defesa/notificação não é vencimento de dívida."
       ],
       "integrada": false,
       "verificadoEm": "2026-12-07",
       "fonteOficial": true,
-      "descobertaPorPlaca": null,
-      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+      "hashEvidenciaSha256": "01cd193540bf5e5c9146d3fb129828f279131997ccffd12d6a70dfffa5148dbb",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Lista pública extraída associa placas a AITs; nenhuma placa fornecida foi encontrada no documento amostrado. Não há consulta integrada nem acervo completo validado."
     },
     {
       "id": "df-der-jari-sinj",
@@ -616,8 +627,8 @@
       "uf": "MA",
       "orgao": "DETRAN-MA",
       "tipo": "editais",
-      "url": "https://www.detran.ma.gov.br/inicio/paginas/Pagina.xhtml?id=23643",
-      "urlEvidencia": "https://sgp5.detran.ma.gov.br/uploads/docs/notificacao/5my8curk13iz4zee7tuuuh4fw61dxk.pdf",
+      "url": "https://www.detran.ma.gov.br/inicio/paginas/Notificacao.xhtml",
+      "urlEvidencia": "https://sgp5.detran.ma.gov.br/uploads/docs/notificacao/3qo1cf3d6bq6ebm82fupmhrpwvne7c.pdf",
       "campos": [
         "placa_uf",
         "auto",
@@ -626,18 +637,19 @@
       ],
       "acesso": "automatico_sem_credencial",
       "validacao": "documento_extraido",
-      "evidencia": "Índice institucional HTTP 200 possui 8 PDFs e descreve2025. Fonte oficial de 2026 localizada separadamente: suplemento DOE 30/01/2026, começando com edital 000001/2026, baixado499041 bytes/19 páginas/114495 caracteres.",
+      "evidencia": "Página pública Notificacao.xhtml retornou HTTP 200 e catálogo JSF com 29 registros de autuação e 18 de penalidade, exibindo cinco por página e publicações de 2025/2026. PDF oficial de 23/02/2026 retornou HTTP 200, 672.797 bytes e 35 páginas; extração amostral confirmou placa e AIT. Dois POSTs JSF com placas autorizadas retornaram XML reconhecido e rowCount zero, sem identificação do veículo.",
       "limites": [
-        "Índice atual completo de 2026 não confirmado",
-        "Oito links de 2025 não contam como catálogo 2026",
-        "Nenhuma placa fornecida encontrada no PDF 2026",
-        "Histórico de autuações, sem saldo"
+        "Não integrado; paginação completa do catálogo JSF ainda não foi percorrida.",
+        "Zero sem eco da placa ou identidade não valida Nada Consta nem ausência de dívida. Não houve positivo com placa fornecida.",
+        "O formulário usa sessão e ViewState públicos. Uma tentativa inicial retornou HTTP 500; uma nova carga retornou HTTP 200.",
+        "Publicação histórica de autuação/penalidade não informa saldo atual."
       ],
       "integrada": false,
       "fonteOficial": true,
       "descobertaPorPlaca": true,
       "verificadoEm": "2026-12-07",
-      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+      "hashEvidenciaSha256": "473ce21636411174b994df3dda9e7bb6e411866d5800da867b5724692c4f1e15",
+      "motivoDescobertaPorPlaca": "Documento oficial amostrado e extraído contém placa associada a AIT. As duas consultas públicas com placas fornecidas não identificaram o veículo e não validam resultado negativo."
     },
     {
       "id": "mg-joao-monlevade-publicacoes",
@@ -719,6 +731,35 @@
       "hashEvidenciaSha256": "f4042ba2b9c7247c4704d3d0915b3cb0142b47f827e9cc66b248c186ef1efed7",
       "descobertaPorPlaca": true,
       "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "ms-campogrande-diogrande-indice",
+      "uf": "MS",
+      "orgao": "Prefeitura de Campo Grande / DIOGRANDE",
+      "tipo": "diario",
+      "url": "https://diogrande.campogrande.ms.gov.br/",
+      "urlEvidencia": "https://diogrande.campogrande.ms.gov.br/wp-admin/admin-ajax.php?action=edicoes_json&de=01%2F12%2F2026&ate=07%2F12%2F2026&start=0",
+      "campos": [
+        "numero_edicao",
+        "data_publicacao",
+        "nome_arquivo",
+        "tipo_edicao",
+        "id_documento"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "indice_observado",
+      "evidencia": "GET público do endpoint WordPress com action=edicoes_json, de, ate e start retornou HTTP 200 e JSON de 1.999 bytes. Para 01–07/12/2026, a primeira página trouxe dez metadados de onze registros, incluindo as edições 8561 extra e 8560 oficial de 07/12/2026.",
+      "limites": [
+        "Candidato de descoberta de publicações: somente metadados foram validados, sem download ou extração nova de PDF.",
+        "A segunda página não foi percorrida. Não houve consulta por placa nem associação a AIT nesta fonte.",
+        "Índice de diário municipal não informa saldo nem ausência de multas. O documento JARI de Campo Grande permanece registrado separadamente."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "0fa72ceb69cf4fa223408f7b7f9886dd23aa394d283283c5caf7da901725966c",
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "Endpoint público confirmado apenas para metadados de edições; descoberta de infrações por placa ainda não demonstrada."
     },
     {
       "id": "ms-campogrande-jari",
@@ -824,6 +865,34 @@
       "fonteOficial": true,
       "descobertaPorPlaca": true,
       "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+    },
+    {
+      "id": "pa-belem-dom-indice",
+      "uf": "PA",
+      "orgao": "Prefeitura de Belém / Diário Oficial do Município",
+      "tipo": "diario",
+      "url": "https://sistemas.belem.pa.gov.br/diario-consulta-api/diarios",
+      "urlEvidencia": "https://sistemas.belem.pa.gov.br/diario-consulta-api/diarios?dataRecebidoInicio=2026-12-01T00%3A00%3A00.000Z&dataRecebidoFim=2026-12-07T00%3A00%3A00.000Z&start=0&rows=2",
+      "campos": [
+        "id_documento",
+        "data_publicacao",
+        "nome_arquivo",
+        "tamanho_arquivo"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "indice_observado",
+      "evidencia": "GET público com dataRecebidoInicio, dataRecebidoFim, start e rows retornou HTTP 200 e JSON de 394 bytes. Para 01–07/12/2026, response.numFound informou quatro edições; start=0 e rows=2 retornaram os metadados dos DOMs de 04/12 e 03/12/2026, incluindo identificador, nome e tamanho do arquivo.",
+      "limites": [
+        "Candidato de descoberta de publicações: somente metadados foram validados, sem download ou extração nova de PDF.",
+        "Não foram percorridas todas as páginas nem demonstrada busca por placa. A página /diario-consulta/ retornou HTTP 500, enquanto a API respondeu.",
+        "Índice de diário municipal não informa saldo nem ausência de multas. O exemplar histórico hospedado no TCM-PA permanece registrado separadamente."
+      ],
+      "integrada": false,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "hashEvidenciaSha256": "5180fe13d26026482d65e610bbff943c512fdc0b908103db50074cd52c484afa",
+      "descobertaPorPlaca": null,
+      "motivoDescobertaPorPlaca": "Endpoint público confirmado apenas para metadados de edições; descoberta de infrações por placa ainda não demonstrada."
     },
     {
       "id": "pa-belem-dom-tcmpa",
@@ -952,18 +1021,20 @@
         "valor_publicado_apenas_penalidade"
       ],
       "acesso": "automatico_sem_credencial",
-      "validacao": "documento_extraido",
-      "evidencia": "Auditoria de 07/12/2026: 13 PDFs de autuação e 12 de penalidade em 2026; dois extraídos. Duas placas da amostra foram encontradas na página 175 da autuação 191 e na página 51 da penalidade 142. As placas eram de outras UFs, confirmando que UF do veículo não restringe órgão autuador.",
+      "validacao": "consulta_concluida",
+      "evidencia": "Auditoria de 07/12/2026 localizou 13 PDFs de autuação e 12 de penalidade em 2026. Duas placas fornecidas, de outras UFs, foram vinculadas a AITs na página 175 da autuação 191 e na página 51 da penalidade 142. O adaptador integrado confirmou os dois positivos em consultas reais de rede, em 13,1 e 37,9 segundos. A penalidade informa valor nominal de R$ 130,16; valorAPagar e totalAPagarConhecido permaneceram nulos. Uma tentativa anterior atingiu o prazo de 45 segundos.",
       "limites": [
-        "Documentos não confirmam saldo atual",
-        "Numeração do link e nome do arquivo podem divergir",
-        "Dois PDFs não representam acervo completo"
+        "Histórico publicado pelo DER-PE, sem saldo atual nem cobertura estadual integral.",
+        "Houve oscilação de latência e timeout em uma tentativa. Os dois positivos não comprovam disponibilidade contínua nem leitura completa de todo o acervo.",
+        "Numeração do link e nome do arquivo podem divergir. Dois PDFs não representam o acervo completo.",
+        "UF de registro do veículo não restringe o órgão autuador; a busca deve considerar também veículos de outras UFs."
       ],
-      "integrada": false,
+      "integrada": true,
       "fonteOficial": true,
       "descobertaPorPlaca": true,
       "verificadoEm": "2026-12-07",
-      "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
+      "hashEvidenciaSha256": "5c9ae0de8829c831b1aa6689e964b87f8b5f440b3df28da4a302008965bbf1d8",
+      "motivoDescobertaPorPlaca": "Consultas reais do adaptador integrado associaram duas placas fornecidas a AITs em PDFs oficiais. Resultado documental histórico, sem saldo atual."
     },
     {
       "id": "pi-setrans-doe",
@@ -1259,6 +1330,39 @@
       "motivoDescobertaPorPlaca": "Documento amostrado e extraído contém placa associada a AIT; não confirma acervo completo nem saldo atual."
     },
     {
+      "id": "rr-boavista-autuacoes",
+      "uf": "RR",
+      "orgao": "Prefeitura de Boa Vista / autoridade municipal de trânsito",
+      "tipo": "diario",
+      "url": "https://publicacoes.boavista.rr.gov.br/",
+      "urlEvidencia": "https://publicacoes.boavista.rr.gov.br/storage/2279/7c85e79e6baa913dec00d0ed5473e807.pdf#page=108",
+      "campos": [
+        "placa",
+        "ait",
+        "data_infracao",
+        "codigo_desdobramento",
+        "orgao_autuador",
+        "publicacao"
+      ],
+      "acesso": "automatico_sem_credencial",
+      "validacao": "consulta_concluida",
+      "evidencia": "Busca pública GET /api/v1/diarios com q e page, seguida dos PDFs oficiais, validou o vínculo exato placa/AIT em tabelas municipais de autuação. Consulta real do adaptador integrado, para publicações de 2018, retornou três autos da mesma placa fornecida: um no DOM 4659 de 11/06/2018 e dois no DOM 4635 de 04/05/2018. Outra placa fornecida retornou total zero e lista vazia na API, significando somente ausência de publicações na busca.",
+      "limites": [
+        "Histórico de autuações municipais publicadas, sem saldo atual e sem cobertura integral de Roraima ou de todos os autos de Boa Vista.",
+        "Filtro de período é por publicação. Zero publicações não significa Nada Consta de multas; decisões JARI são uma fonte separada.",
+        "A API omite q nos links de paginação; o adaptador reconstrói cada página preservando a busca e exige metadados consistentes.",
+        "Trechos destacados não são autos completos. A extração exige autoria, edição, data de publicação e linha com placa exata, AIT, data e enquadramento no PDF.",
+        "Prazo de 45 segundos, até 20 páginas de busca e três PDFs de até 20 MiB cada, com 40 MiB no total. Limite ou paginação incompleta gera erro explícito."
+      ],
+      "integrada": true,
+      "verificadoEm": "2026-12-07",
+      "fonteOficial": true,
+      "urlApi": "https://publicacoes.boavista.rr.gov.br/api/v1/diarios",
+      "hashEvidenciaSha256": "239735769502a724270e9577def9044905bd908ce41ff77833b3cb457eb44902",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Consulta real integrada associou uma placa fornecida a três AITs em dois PDFs oficiais; valores e saldo permaneceram nulos."
+    },
+    {
       "id": "rr-boavista-jari",
       "uf": "RR",
       "orgao": "SEMOB / JARI de Boa Vista",
@@ -1427,20 +1531,28 @@
       "campos": [
         "placa_entrada",
         "renavam_entrada",
-        "numero_auto_entrada"
+        "numero_auto_entrada",
+        "placa_retornada",
+        "ait",
+        "data_hora_infracao",
+        "local",
+        "enquadramento",
+        "descricao"
       ],
       "acesso": "automatico_sem_credencial",
-      "validacao": "formulario_observado",
-      "evidencia": "GET 200; formulário HTML POST com entity.cdPlaca, nuRenavam e nuAuto. Sem login ou CAPTCHA visível no formulário recebido. Ajuda oficial descreve autos de rodovias estaduais.",
+      "validacao": "consulta_concluida",
+      "evidencia": "GET para sessão pública seguido de POST com entity.cdPlaca, nuRenavam e nuAuto vazio retornou HTTP 200, sem login ou CAPTCHA. Duas consultas da amostra identificaram a placa e o mesmo auto, com data/hora, local e enquadramento; uma execução real do adaptador integrado também retornou esse único auto. A resposta observada tem 27.978 bytes e não informa valor ou saldo.",
       "limites": [
-        "Já constava como candidato nos documentos do projeto, sem integração. Nesta etapa foi revalidado somente o formulário; a auditoria anterior relatou resposta negativa real, sem positivo. Acesso ao formulário não comprova êxito de toda consulta nem cobertura estadual geral."
+        "Cobertura de autos SIE/CPMR em rodovias estaduais de Santa Catarina, sem extrato estadual integral.",
+        "Resposta vazia anteriormente observada não identificou o veículo e não foi aceita como Nada Consta.",
+        "Valor nominal, valor a pagar e saldo total permanecem nulos; não houve emissão de guia ou boleto."
       ],
-      "integrada": false,
+      "integrada": true,
       "verificadoEm": "2026-12-07",
       "fonteOficial": true,
-      "hashEvidenciaSha256": "d68fba4280b4fa11b0b57e4548abcbfbf67c60d55e729be337ac46d80353632a",
-      "descobertaPorPlaca": null,
-      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+      "hashEvidenciaSha256": "718802db41b9d1d78efb7ecee8319a2dd77c5dc9340a0d1961f50dc17cd2c0ff",
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Consulta pública positiva identificou a placa e um auto; o adaptador integrado confirmou o mesmo resultado real no escopo SIE/CPMR."
     },
     {
       "id": "se-detran-portal",

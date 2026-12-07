@@ -2,6 +2,9 @@ import { editaisDerES, descreverErroEditaisDerES } from './editaisDerES';
 import { editaisGoinfra, descreverErroEditaisGoinfra } from './editaisGoinfra';
 import { multasSitBA, descreverErroMultasSitBA } from './multasSitBA';
 import { multasImmuManaus, descreverErroMultasImmuManaus } from './multasImmuManaus';
+import { multasSieSC, descreverErroMultasSieSC } from './multasSieSC';
+import { diarioBoaVista, descreverErroDiarioBoaVista } from './diarioBoaVista';
+import { editaisDerPE, descreverErroEditaisDerPE } from './editaisDerPE';
 import type { EntradaConsultaPublica, DescreverErro } from './consultaMultasPublicas';
 import type { OcorrenciaMulta } from './respostaDebitosMG';
 
@@ -52,6 +55,27 @@ const fontes: FonteNacional[] = [
         url: 'https://portalmobilidade.prodam.am.gov.br/',
         consultar: entrada => multasImmuManaus.consultar(entrada.placa, entrada.renavam!),
         descreverErro: descreverErroMultasImmuManaus,
+    },
+    {
+        fonte: 'SIE-SC', uf: 'SC', tipo: 'consulta_orgao',
+        cobertura: 'Histórico de autos em rodovias estaduais mantidas pela SIE e patrulhadas pelo CPMR. Não informa valor ou saldo atual; resultado vazio sem identidade não comprova ausência de multas.',
+        url: 'https://www.sie.sc.gov.br/gem/consultaAutos.do?method=consulta',
+        consultar: entrada => multasSieSC.consultar(entrada.placa, entrada.renavam!),
+        descreverErro: descreverErroMultasSieSC,
+    },
+    {
+        fonte: 'DOM-BOA-VISTA', uf: 'RR', tipo: 'edital_historico',
+        cobertura: 'Autuações municipais em editais reconhecidos do Diário Oficial de Boa Vista. Até três PDFs por período; zero publicações não comprova ausência de multas. Não informa saldo atual.',
+        url: 'https://publicacoes.boavista.rr.gov.br/',
+        consultar: entrada => diarioBoaVista.consultar(entrada.placa, entrada.dataInicial, entrada.dataFinal),
+        descreverErro: descreverErroDiarioBoaVista,
+    },
+    {
+        fonte: 'DER-PE-EDITAIS', uf: 'PE', tipo: 'edital_historico',
+        cobertura: 'Autos em editais de autuação e penalidade do DER-PE, nos anos disponíveis no catálogo. Até três PDFs por período; reduza o intervalo se exceder o limite. Valores nominais não comprovam saldo atual.',
+        url: 'https://www.der.pe.gov.br/transito-menu/notificacao-de-autuacao',
+        consultar: entrada => editaisDerPE.consultar(entrada.placa, entrada.dataInicial, entrada.dataFinal),
+        descreverErro: descreverErroEditaisDerPE,
     },
 ];
 
