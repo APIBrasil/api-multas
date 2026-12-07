@@ -1021,27 +1021,32 @@
     {
       "id": "pr-der-editais",
       "uf": "PR",
-      "orgao": "DER-PR",
+      "orgao": "DER-PR (publicador; amostra identifica Detran/PR)",
       "tipo": "editais",
       "url": "https://www.der.pr.gov.br/webservices/der/notificacoes",
       "urlEvidencia": "https://www.der.pr.gov.br/webservices/der/notificacoes",
       "campos": [
         "placa_entrada",
+        "placa",
+        "ait_com_prefixo_orgao",
+        "data_infracao",
+        "codigo_infracao",
         "data_edital",
         "tipo_notificacao",
         "numero_diario"
       ],
-      "acesso": "inconclusivo",
-      "validacao": "indice_observado",
-      "evidencia": "Índice oficial aberto pela ferramenta web, com entrada de placa e publicações até 03/12/2026. Há links Edital completo para documentador.pr.gov.br e Diário Oficial para documentos.dioe.pr.gov.br.",
+      "acesso": "automatico_sem_credencial",
+      "validacao": "consulta_concluida",
+      "evidencia": "POST público por placa retornou HTTP 200 e ausência explícita de ocorrências publicadas. PDF do catálogo de 03/12/2026 baixado: 43 páginas, texto extraído das duas primeiras com placa/AIT/data/código e órgão Detran/PR, prefixo 116100.",
       "limites": [
-        "GET direto nesta sessão encerrou a conexão; cliques de download pela ferramenta web falharam. PDF não extraído, consulta de placa não submetida, acesso automatizado ainda inconclusivo. Não chamar de coletor operacional."
+        "Histórico sem saldo atual. Positivo da busca por placa ainda não validado. HTML de cerca de 2,7 MiB mantém todo o catálogo mesmo no resultado vazio; links do catálogo não são resultados específicos da placa.",
+        "Órgão deve ser extraído do documento. Fonte ainda não integrada; não substitui extrato estadual."
       ],
       "integrada": false,
       "verificadoEm": "2026-12-07",
       "fonteOficial": true,
-      "descobertaPorPlaca": null,
-      "motivoDescobertaPorPlaca": "A etapa de acesso, consulta ou extração necessária para demonstrar descoberta por placa não foi concluída."
+      "descobertaPorPlaca": true,
+      "motivoDescobertaPorPlaca": "Consulta negativa identificada por placa e documento amostrado com placa/AIT; não comprova dívida atual nem positivo da busca."
     },
     {
       "id": "pr-londrina-cmtu-diario",

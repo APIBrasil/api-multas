@@ -40,6 +40,6 @@ routes.post('/multas/pi', middleware, pi.index);
 routes.post('/multas/am', middleware, am.index);
 routes.post('/multas/sc', middleware, sc.index);
 routes.post('/multas/se', se.index);
-routes.post('/multas/pr', pr.index);
+routes.post('/multas/pr', authenticate, pr.index);
 
 export default routes;

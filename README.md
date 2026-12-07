@@ -32,7 +32,7 @@ Verificação em **07/12/2026**. A tabela descreve as fontes integradas nesta ap
 | PB | Paraíba | ⚪ Não comprovado | Consulta bloqueada por verificação; editais municipais catalogados. |
 | PE | Pernambuco | ⚪ Não comprovado | Positivos encontrados em PDFs do DER; fonte ainda não integrada à rota. |
 | PI | Piauí | ⚪ Não comprovado | Legado não validado; alternativa automática por placa ainda não comprovada. |
-| PR | Paraná | ⚪ Não comprovado | Coletor legado falhou; editais municipais pesquisados. |
+| PR | Paraná | ⚪ Não comprovado | Endpoint legado nega acesso; extrato completo exige identificação. [Diagnóstico e alternativas](docs/detran-pr.md). |
 | RJ | Rio de Janeiro | ⚪ Não comprovado | Editais do Rio pesquisados; integração pendente. |
 | RN | Rio Grande do Norte | ⚪ Não comprovado | Editais de Caicó pesquisados; integração pendente. |
 | RO | Rondônia | ⚪ Não comprovado | Editais de Porto Velho pesquisados; integração pendente. |

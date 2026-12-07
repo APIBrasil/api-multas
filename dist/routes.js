@@ -65,5 +65,5 @@ routes.post('/multas/pi', middleware_1.default, PIController_1.pi.index);
 routes.post('/multas/am', middleware_1.default, AMController_1.am.index);
 routes.post('/multas/sc', middleware_1.default, SCController_1.sc.index);
 routes.post('/multas/se', SEController_1.se.index);
-routes.post('/multas/pr', PRController_1.pr.index);
+routes.post('/multas/pr', middleware_1.authenticate, PRController_1.pr.index);
 exports.default = routes;
