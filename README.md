@@ -14,17 +14,18 @@ Verificação em **07/12/2026**. A tabela descreve as fontes integradas nesta ap
 
 | UF | Estado | Status | Fonte e alcance comprovado |
 | --- | --- | --- | --- |
+| AM | Amazonas | ✅ Comprovado | IMMU Manaus: duas consultas retornaram 5 e 7 autos municipais. Saldo atual desconhecido. |
+| CE | Ceará | ✅ Comprovado | Detran-CE: consulta real retornou 10 autos com identidade conferida. |
+| GO | Goiás | ✅ Comprovado | Goinfra: um auto histórico confirmado em PDF e ausência de edital em outra amostra. Sem saldo atual. |
+| BA | Bahia | 🟡 Limitado | SIT-BA: cinco negativos com veículo identificado. Resultados com autos ainda não são interpretados. |
+| ES | Espírito Santo | 🟡 Limitado | DER-ES: negativos reais; formato positivo testado apenas com resposta simulada. |
+| MG | Minas Gerais | 🟡 Por fonte | DER e Diário responderam sem ocorrências nos recortes testados. Extrato estadual exige Gov.br. |
+| SP | São Paulo | 🟡 Histórico | Santos integrado para publicações de 2020 a 14/08/2023; consulta positiva real ainda não comprovada. |
 | AC | Acre | ⚪ Não comprovado | Editais de Rio Branco pesquisados; integração pendente. |
 | AL | Alagoas | ⚪ Não comprovado | Coletor legado não validado; editais públicos catalogados. |
-| AM | Amazonas | ✅ Comprovado | IMMU Manaus: duas consultas retornaram 5 e 7 autos municipais. Saldo atual desconhecido. |
 | AP | Amapá | ⚪ Não comprovado | Documentos públicos pesquisados; integração pendente. |
-| BA | Bahia | 🟡 Limitado | SIT-BA: cinco negativos com veículo identificado. Resultados com autos ainda não são interpretados. |
-| CE | Ceará | ✅ Comprovado | Detran-CE: consulta real retornou 10 autos com identidade conferida. |
 | DF | Distrito Federal | ⚪ Não comprovado | Sem coletor validado; decisões DER/JARI pesquisadas. |
-| ES | Espírito Santo | 🟡 Limitado | DER-ES: negativos reais; formato positivo testado apenas com resposta simulada. |
-| GO | Goiás | ✅ Comprovado | Goinfra: um auto histórico confirmado em PDF e ausência de edital em outra amostra. Sem saldo atual. |
 | MA | Maranhão | ⚪ Não comprovado | Coletor legado falhou; editais públicos catalogados. |
-| MG | Minas Gerais | 🟡 Por fonte | DER e Diário responderam sem ocorrências nos recortes testados. Extrato estadual exige Gov.br. |
 | MS | Mato Grosso do Sul | ⚪ Não comprovado | Coletor legado não validado; documentos públicos pesquisados. |
 | MT | Mato Grosso | ⚪ Não comprovado | Sem coletor validado; decisões da Sinfra pesquisadas. |
 | PA | Pará | ⚪ Não comprovado | Coletor legado depende de serviço pago e não foi validado. |
@@ -39,7 +40,6 @@ Verificação em **07/12/2026**. A tabela descreve as fontes integradas nesta ap
 | RS | Rio Grande do Sul | ⚪ Não comprovado | Acervo público de editais confirmado; integração pendente. |
 | SC | Santa Catarina | ⚪ Não comprovado | Legado não validado; editais e formulário alternativo pesquisados. |
 | SE | Sergipe | ⚪ Não comprovado | Coletor legado falhou; alternativa automática por placa ainda não comprovada. |
-| SP | São Paulo | 🟡 Histórico | Santos integrado para publicações de 2020 a 14/08/2023; consulta positiva real ainda não comprovada. |
 | TO | Tocantins | ⚪ Não comprovado | Coletor legado não extrai multas; documentos públicos pesquisados. |
 
 A [auditoria das 27 UFs](docs/cobertura-nacional.md) detalha as consultas, os bloqueios e as evidências. Rotas legadas podem retornar erros dentro de HTTP 200; o código HTTP sozinho não comprova sucesso.
